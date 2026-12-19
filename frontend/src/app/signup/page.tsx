@@ -15,7 +15,7 @@ const TYPES = [
 ] as const;
 
 const input =
-  "h-12 w-full rounded-lg border border-[#cfdcd8] bg-white px-3.5 text-[15px] text-ink-900 outline-none transition placeholder:text-[#9db2ae] hover:border-[#b6c9c4] focus:border-ink-900 focus:ring-[3px] focus:ring-pulse-100 aria-[invalid=true]:border-coral-600";
+  "h-12 w-full rounded-lg border border-[#cfdcd8] bg-white px-3.5 text-[15px] text-ink-900 outline-none transition placeholder:text-[#9db2ae] hover:border-[#b6c9c4] focus:border-[#0f6b50] focus:ring-[3px] focus:ring-[#f4b740]/30 aria-[invalid=true]:border-coral-600";
 
 function Field({ label, error, children, htmlFor, note }: { label: string; error?: string; children: React.ReactNode; htmlFor: string; note?: React.ReactNode }) {
   return (
@@ -102,24 +102,24 @@ export default function SignupPage() {
   return (
     <main className="min-h-dvh bg-white lg:grid lg:grid-cols-[1fr_1fr]">
       {/* Left: the thing you'll actually put on your reception desk */}
-      <section className="relative overflow-hidden bg-[#e4efe9] px-6 pb-10 pt-6 sm:px-10 lg:px-14">
+      <section className="relative overflow-hidden bg-[#0f3d3a] px-6 pb-10 text-[#f3ede1] pt-6 sm:px-10 lg:px-14">
         <div className="flex items-center justify-between">
-          <Link href="/" aria-label="CareChat home"><Logo size="lg" /></Link>
-          <Link href="/" className="text-[14px] font-medium text-ink-700 underline-offset-4 hover:underline">Back to website</Link>
+          <Link href="/" aria-label="CareChat home"><Logo size="lg" tone="light" /></Link>
+          <Link href="/" className="text-[14px] font-medium text-[#f3ede1]/80 underline-offset-4 hover:text-white hover:underline">Back to website</Link>
         </div>
 
         <div className="mt-10 max-w-[460px] lg:mt-14">
-          <h1 className="font-display text-[36px] font-bold leading-[1.04] tracking-[-0.03em] text-ink-900 sm:text-[46px]">
+          <h1 className="font-serif text-[38px] font-semibold leading-[1.06] tracking-[-0.015em] text-[#f3ede1] sm:text-[50px]">
             Your clinic on WhatsApp by tomorrow.
           </h1>
-          <p className="mt-4 text-[17px] leading-relaxed text-ink-700">
+          <p className="mt-5 text-[17px] leading-relaxed text-[#f3ede1]/75">
             Fill this in once. We set up your WhatsApp number with you, and you put a standee like this one at reception.
           </p>
         </div>
 
         {/* Standee */}
         <div className="relative mx-auto mt-10 hidden w-[290px] lg:block" aria-label="Preview of your clinic's QR standee">
-          <div className="relative z-10 origin-bottom -rotate-[2.5deg] rounded-[6px] bg-white px-7 pb-6 pt-6 shadow-[0_1px_0_rgba(12,42,49,0.08),0_30px_50px_-24px_rgba(12,42,49,0.45),8px_8px_0_-1px_rgba(12,42,49,0.06)]">
+          <div className="relative z-10 origin-bottom -rotate-[2.5deg] rounded-[6px] bg-white px-7 pb-6 pt-6 shadow-[0_40px_60px_-24px_rgba(0,0,0,0.6),10px_10px_0_-1px_rgba(244,183,64,0.9)]">
             <div className="flex items-center gap-3 border-b border-dashed border-[#cfdcd8] pb-4">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink-900 font-display text-[16px] font-bold text-white">
                 {(clinic || "Your Clinic").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
@@ -129,7 +129,7 @@ export default function SignupPage() {
                 <span className={`block truncate text-[13px] ${city ? "text-ink-700" : "text-[#9db2ae]"}`}>{city || "City"}</span>
               </span>
             </div>
-            <p className="mt-5 font-display text-[21px] font-bold leading-[1.1] text-ink-900">Book your appointment on WhatsApp</p>
+            <p className="mt-5 font-serif text-[22px] font-semibold leading-[1.12] text-ink-900">Book your appointment on WhatsApp</p>
             <p className="mt-1.5 text-[13px] text-ink-700">Tokens, timings and reports. No app needed.</p>
             <div className="mx-auto mt-5 aspect-square w-[160px] rounded-md bg-white p-1.5 ring-1 ring-[#cfdcd8]">
               <QrArt />
@@ -141,13 +141,13 @@ export default function SignupPage() {
           </div>
           {/* acrylic stand */}
           <div className="relative -mt-3 h-9 bg-[linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.35))] shadow-[0_14px_24px_-14px_rgba(12,42,49,0.5)]" style={{ clipPath: "polygon(6% 0, 94% 0, 100% 100%, 0 100%)" }} />
-          <div className="mx-auto h-3 w-[86%] rounded-full bg-ink-900/10 blur-md" />
+          <div className="mx-auto h-3 w-[86%] rounded-full bg-black/40 blur-md" />
         </div>
 
-        <ol className="mt-10 grid max-w-[460px] gap-3 text-[15px] text-ink-700">
+        <ol className="mt-10 grid max-w-[460px] gap-3 text-[15px] text-[#f3ede1]/85">
           {["Create your account (this page)", "Add your doctors and OPD timings", "We connect WhatsApp with you on a call"].map((t, i) => (
             <li key={t} className="flex items-start gap-3">
-              <span className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full border border-ink-900/25 text-[12px] font-bold text-ink-900">{i + 1}</span>
+              <span className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#f4b740] text-[12px] font-bold text-[#0f3d3a]">{i + 1}</span>
               {t}
             </li>
           ))}
@@ -157,9 +157,9 @@ export default function SignupPage() {
       {/* Right: the form */}
       <section className="flex justify-center px-6 py-12 sm:px-10 lg:items-center lg:py-16">
         <div className="w-full max-w-[440px]">
-          <h2 className="font-display text-[30px] font-bold tracking-[-0.02em] text-ink-900">Create your account</h2>
+          <h2 className="font-serif text-[34px] font-semibold tracking-[-0.01em] text-ink-900">Create your account</h2>
           <p className="mt-1.5 text-[15px] text-ink-700">
-            14 days free, no card. Already registered? <Link href="/login/" className="font-semibold text-ink-900 underline decoration-pulse-500 decoration-2 underline-offset-4">Sign in</Link>
+            14 days free, no card. Already registered? <Link href="/login/" className="font-semibold text-ink-900 underline decoration-[#f4b740] decoration-2 underline-offset-4">Sign in</Link>
           </p>
 
           <form onSubmit={submit} noValidate className="mt-8 grid gap-5">
@@ -205,14 +205,14 @@ export default function SignupPage() {
             </div>
 
             <label className="mt-1 flex items-start gap-3 text-[14px] text-ink-700">
-              <input type="checkbox" className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#0c2a31]" checked={agree} onChange={(e) => { setAgree(e.target.checked); if (errors.agree) drop("agree"); }} />
+              <input type="checkbox" className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#0f6b50]" checked={agree} onChange={(e) => { setAgree(e.target.checked); if (errors.agree) drop("agree"); }} />
               <span>I agree to the <Link href="/terms/" className="font-medium text-ink-900 underline underline-offset-2">Terms</Link> and <Link href="/privacy/" className="font-medium text-ink-900 underline underline-offset-2">Privacy policy</Link>.</span>
             </label>
             {errors.agree && <p className="-mt-3 text-[13px] text-coral-600">{errors.agree}</p>}
             {errors.form && <p role="alert" className="rounded-lg border border-coral-600/30 bg-coral-100 px-4 py-3 text-[14px] text-coral-600">{errors.form}</p>}
 
             <button type="submit" disabled={busy}
-              className="mt-1 flex h-12 items-center justify-center gap-2 rounded-lg bg-ink-900 text-[15px] font-semibold text-white transition hover:bg-ink-800 active:translate-y-px disabled:opacity-70">
+              className="mt-1 flex h-12 items-center justify-center gap-2 rounded-lg bg-[#0f6b50] text-[15px] font-semibold text-white shadow-[0_2px_0_#0a4a38] transition hover:bg-[#0c5a44] active:translate-y-px disabled:opacity-70">
               {busy && <Loader2 size={18} className="animate-spin" />}{busy ? "Creating your account…" : "Create account"}
             </button>
           </form>
