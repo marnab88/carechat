@@ -113,4 +113,21 @@ class SettingsController extends Controller
 
         return response()->json($user, 201);
     }
+
+    public function deleteStaff(User $user)
+    {
+        abort_if($user->tenant_id !== CurrentTenant::id() || $user->role === 'owner', 404);
+        $user->tokens()->delete();
+        $user->delete();
+
+        return ['ok' => true];
+    }
+
+    /** Marks the set-up wizard as finished. */
+    public function completeOnboarding()
+    {
+        CurrentTenant::get()->update(['onboarded_at' => now()]);
+
+        return ['ok' => true];
+    }
 }

@@ -21,7 +21,7 @@ class DoctorController extends Controller
     public function store(Request $request)
     {
         $doctor = Doctor::create($this->validated($request));
-        $this->syncSessions($doctor, $request->input('sessions', []));
+        $this->syncSessions($doctor, $this->sessionsFromRequest($request));
 
         return response()->json($doctor->load('sessions', 'department'), 201);
     }
@@ -34,8 +34,8 @@ class DoctorController extends Controller
     public function update(Request $request, Doctor $doctor)
     {
         $doctor->update($this->validated($request, partial: true));
-        if ($request->has('sessions')) {
-            $this->syncSessions($doctor, $request->input('sessions', []));
+        if ($request->hasAny(['sessions', 'days'])) {
+            $this->syncSessions($doctor, $this->sessionsFromRequest($request));
         }
 
         return $doctor->load('sessions', 'department');
@@ -95,6 +95,40 @@ class DoctorController extends Controller
             'color' => ['nullable', 'string', 'max:20'],
             'is_active' => ['sometimes', 'boolean'],
         ]);
+    }
+
+    /**
+     * Accepts either explicit `sessions` or the web app's simple form:
+     * days [0-6], morning ["10:00","13:30"]|null, evening [...]|null, mode, slot_minutes.
+     */
+    private function sessionsFromRequest(Request $request): array
+    {
+        if ($request->has('sessions')) {
+            return $request->input('sessions', []);
+        }
+        $request->validate([
+            'days' => ['required', 'array', 'min:1'],
+            'days.*' => ['integer', 'between:0,6'],
+            'morning' => ['nullable', 'array', 'size:2'],
+            'evening' => ['nullable', 'array', 'size:2'],
+            'mode' => ['nullable', 'in:slot,token'],
+            'slot_minutes' => ['nullable', 'integer', 'min:5', 'max:60'],
+        ]);
+        $out = [];
+        foreach ($request->input('days') as $day) {
+            foreach (['morning', 'evening'] as $part) {
+                if ($range = $request->input($part)) {
+                    $out[] = [
+                        'weekday' => (int) $day, 'start_time' => $range[0], 'end_time' => $range[1],
+                        'mode' => $request->input('mode', 'slot'), 'slot_minutes' => (int) $request->input('slot_minutes', 10),
+                        'max_tokens' => $request->input('mode') === 'token' ? 30 : null,
+                        'online_quota' => $request->input('mode') === 'token' ? 20 : null,
+                    ];
+                }
+            }
+        }
+
+        return $out;
     }
 
     private function syncSessions(Doctor $doctor, array $sessions): void

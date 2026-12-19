@@ -46,6 +46,14 @@ npm run dev                               # http://localhost:3000
 `/` is the CareChat website for **picassistclinic.in**, with **Pia** (website assistant, `frontend/src/lib/pia.ts`)
 answering visitors and capturing demo requests. See **DEPLOY.md** to put it live.
 
+### Accounts
+Sign up (`/signup`) creates a clinic on a 14-day trial, then a set-up wizard (`/onboarding`) adds clinic details,
+doctors and timings. Sign in, forgot/reset password (6-digit code) and My account (profile, password, delete) all work.
+- **No `NEXT_PUBLIC_API_URL` (e.g. the Vercel preview):** accounts and clinic data are saved in the visitor's browser
+  (`frontend/src/lib/local.ts`, `demo.ts`); the reset code is shown on screen because there's no email server.
+- **With the Laravel API:** the same screens use `POST /api/auth/register`, `/auth/forgot-password`, `/auth/reset-password`,
+  `PUT /auth/profile`, `PUT /auth/password`, `DELETE /auth/account`, `POST /onboarding/complete`. Reset codes are emailed (configure `MAIL_*`).
+
 ### Sales demo without a server
 The web app has a built-in demo clinic. Click **Open the demo clinic** on the login page — if the API isn't
 reachable it opens a fully clickable demo (queue, call next, walk-ins, inbox replies, doctor delay, settings).

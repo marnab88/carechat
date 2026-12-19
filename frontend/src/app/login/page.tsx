@@ -7,7 +7,7 @@ import Link from "next/link";
 import { LiveDesk } from "@/components/login/LiveDesk";
 import { Pia } from "@/components/site/Pia";
 import { Logo } from "@/components/Logo";
-import { ApiError, auth, login } from "@/lib/api";
+import { ApiError, auth, login, openDemo } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,22 +22,28 @@ export default function LoginPage() {
       submit(undefined, true);
       return;
     }
-    if (auth.token()) router.replace("/dashboard/");
+    const u = auth.user();
+    if (auth.token() && u) router.replace(u.tenant?.onboarded === false ? "/onboarding/" : "/dashboard/");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router]);
 
   async function submit(e?: React.FormEvent, demo = false) {
     e?.preventDefault();
     setError(null);
-    const creds = demo ? { email: "owner@demo.clinic", password: "Demo@1234" } : { email, password };
+    if (demo) {
+      openDemo();
+      router.push("/dashboard/");
+      return;
+    }
+    const creds = { email, password };
     if (!creds.email || !creds.password) {
       setError("Enter your email and password to sign in.");
       return;
     }
     setBusy(demo ? "demo" : "form");
     try {
-      await login(creds.email, creds.password);
-      router.push("/dashboard/");
+      const user = await login(creds.email, creds.password);
+      router.push(user.tenant?.onboarded === false ? "/onboarding/" : "/dashboard/");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Sign-in failed. Please try again.");
       setBusy(null);
@@ -81,7 +87,9 @@ export default function LoginPage() {
       <section className="order-first flex items-center justify-center px-6 py-12 sm:px-10 lg:order-none">
         <div className="w-full max-w-[400px]">
           <h2 className="font-display text-[30px] font-bold tracking-[-0.01em] text-ink-900">Sign in to your clinic</h2>
-          <p className="mt-2 text-[15px] text-ink-500">Reception, doctors and owners use the same sign-in.</p>
+          <p className="mt-2 text-[15px] text-ink-500">
+            New to CareChat? <Link href="/signup/" className="font-semibold text-pulse-700 hover:underline">Create a free account</Link>
+          </p>
 
           <form className="mt-9 grid gap-5" onSubmit={(e) => submit(e)} noValidate>
             <label className="grid gap-2">
@@ -99,7 +107,7 @@ export default function LoginPage() {
             <label className="grid gap-2">
               <span className="flex items-center justify-between text-[14px] font-medium text-ink-800">
                 Password
-                <a href="mailto:support@picsoftware.in?subject=Password%20reset" className="font-normal text-pulse-700 hover:underline">Forgot password?</a>
+                <Link href="/forgot-password/" className="font-normal text-pulse-700 hover:underline">Forgot password?</Link>
               </span>
               <span className="relative">
                 <Lock size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-500" aria-hidden />

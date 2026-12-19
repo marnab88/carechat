@@ -42,6 +42,8 @@ class DatabaseSeeder extends Seeder
             'wa_display_number' => '+91 98765 43210',
             'settings' => ['owner_numbers' => ['919876543210'], 'review_link' => 'https://g.page/r/demo-review'],
             'trial_ends_at' => now()->addDays(14),
+            'city' => 'Bhubaneswar',
+            'onboarded_at' => now(),
         ]);
 
         CurrentTenant::run($tenant, fn () => $this->clinic($tenant));

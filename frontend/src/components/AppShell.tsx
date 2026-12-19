@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import {
-  CalendarDays, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Stethoscope, Ticket, Users, X,
+  CalendarDays, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Stethoscope, Ticket, UserRound, Users, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -19,6 +19,7 @@ const NAV = [
   { href: "/inbox", label: "WhatsApp inbox", icon: MessageCircle, roles: ["owner", "admin", "reception"] },
   { href: "/patients", label: "Patients", icon: Users, roles: ["owner", "admin", "reception", "doctor"] },
   { href: "/doctors", label: "Doctors & timings", icon: Stethoscope, roles: ["owner", "admin", "reception"] },
+  { href: "/account", label: "My account", icon: UserRound, roles: ["owner", "admin", "reception", "doctor", "accounts"] },
   { href: "/settings", label: "Clinic settings", icon: Settings, roles: ["owner", "admin"] },
 ];
 
@@ -28,6 +29,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [open, setOpen] = useState(false);
   const [demo, setDemo] = useState(false);
+  const [localAcct, setLocalAcct] = useState(false);
 
   useEffect(() => {
     const u = auth.user();
@@ -35,8 +37,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       router.replace("/login/");
       return;
     }
+    if (u.tenant?.onboarded === false) {
+      router.replace("/onboarding/");
+      return;
+    }
     setUser(u);
     setDemo(auth.isDemo());
+    setLocalAcct(auth.isLocal());
+    const sync = () => setUser(auth.user());
+    window.addEventListener("carechat:user", sync);
+    return () => window.removeEventListener("carechat:user", sync);
   }, [router]);
 
   useEffect(() => setOpen(false), [path]);
@@ -47,13 +57,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const sidebar = (
     <nav className="flex h-full flex-col bg-ink-900 px-4 pb-5 pt-6 text-ink-100" aria-label="Main">
       <div className="px-2"><Logo tone="light" /></div>
-      <div className="mt-7 rounded-xl bg-ink-800/70 px-3 py-3">
+      <Link href={user.role === "owner" || user.role === "admin" ? "/settings/" : "/account/"} className="mt-7 block rounded-xl bg-ink-800/70 px-3 py-3 transition hover:bg-ink-800">
         <p className="truncate text-[14px] font-semibold text-white">{user.tenant?.name}</p>
         <p className="mt-0.5 flex items-center gap-2 text-[12px] text-ink-300">
-          <span className="live-dot h-1.5 w-1.5 rounded-full bg-pulse-500" />
-          WhatsApp {user.tenant?.wa_display_number ?? "not connected"}
+          <span className={clsx("h-1.5 w-1.5 rounded-full", demo ? "live-dot bg-pulse-500" : "bg-amber-led")} />
+          {demo ? `WhatsApp ${user.tenant?.wa_display_number}` : `WhatsApp ${user.tenant?.wa_display_number ?? ""} · not connected yet`}
         </p>
-      </div>
+      </Link>
       <ul className="mt-6 grid gap-1">
         {nav.map(({ href, label, icon: Icon }) => {
           const active = path === href || path.startsWith(href + "/");
@@ -74,10 +84,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-pulse-600 font-display text-[13px] font-bold text-white">
             {user.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
           </span>
-          <span className="min-w-0 flex-1">
+          <Link href="/account/" className="min-w-0 flex-1 rounded-lg hover:text-white" title="My account">
             <span className="block truncate text-[13px] font-semibold text-white">{user.name}</span>
-            <span className="block text-[12px] capitalize text-ink-300">{user.role}</span>
-          </span>
+            <span className="block text-[12px] text-ink-300"><span className="capitalize">{user.role}</span> · My account</span>
+          </Link>
           <button
             onClick={async () => { await logout(); router.replace("/login/"); }}
             className="grid h-9 w-9 place-items-center rounded-lg text-ink-300 hover:bg-ink-800 hover:text-white" aria-label="Sign out" title="Sign out">
@@ -108,13 +118,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
         {demo && (
           <div className="border-b border-amber-led/40 bg-amber-led/15 px-4 py-2 text-center text-[13px] text-[#7a4a00] sm:px-8">
-            You&apos;re exploring the CareChat demo clinic. Changes are kept until you reload.{" "}
+            You&apos;re exploring the CareChat demo clinic. Changes reset when you reload.{" "}
+            <Link href="/signup/" className="font-semibold underline underline-offset-2">Create your own clinic</Link>
+            {" · "}
             <Link href="/" className="font-semibold underline underline-offset-2">Back to the website</Link>
           </div>
         )}
+        {localAcct && <TrialBanner user={user} />}
         <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-8">{children}</main>
       </div>
-      {demo && <Pia />}
+      {(demo || localAcct) && <Pia />}
+    </div>
+  );
+}
+
+function TrialBanner({ user }: { user: User }) {
+  const ends = user.tenant?.trial_ends_at ? new Date(user.tenant.trial_ends_at) : null;
+  const days = ends ? Math.max(0, Math.ceil((ends.getTime() - Date.now()) / 864e5)) : 14;
+  return (
+    <div className="border-b border-pulse-500/30 bg-pulse-100/60 px-4 py-2 text-center text-[13px] text-pulse-700 sm:px-8">
+      Free trial · {days} {days === 1 ? "day" : "days"} left. This preview saves your clinic in this browser.{" "}
+      <a href={`https://wa.me/917978742766?text=${encodeURIComponent(`Hi CareChat team, I'd like to connect WhatsApp for ${user.tenant?.name ?? "my clinic"}.`)}`}
+        target="_blank" rel="noopener" className="font-semibold underline underline-offset-2">Connect WhatsApp with our team</a>
     </div>
   );
 }

@@ -103,6 +103,7 @@ export function Pia() {
     }
     say({ from: "pia", ...a });
     if (a.action === "demo") setTimeout(() => router.push("/login/?demo=1"), 1600);
+    if (a.action === "signup") setTimeout(() => router.push("/signup/"), 1800);
   }
 
   async function leadStep(v: string) {

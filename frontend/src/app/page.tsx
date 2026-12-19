@@ -60,6 +60,7 @@ export default function Home() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <Link href="/login/" className="hidden h-10 items-center rounded-xl px-4 text-[14px] font-medium text-ink-100 hover:bg-ink-800 sm:flex">Sign in</Link>
+            <Link href="/signup/" className="hidden h-10 items-center rounded-xl px-4 text-[14px] font-medium text-white ring-1 ring-white/25 hover:bg-ink-800 lg:flex">Start free trial</Link>
             <Link href="/login/?demo=1" className="flex h-10 items-center rounded-xl bg-pulse-500 px-4 text-[14px] font-semibold text-ink-950 hover:bg-pulse-100">Try the live demo</Link>
           </div>
         </header>
@@ -75,9 +76,9 @@ export default function Home() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/login/?demo=1" className="flex h-12 items-center rounded-xl bg-pulse-500 px-6 text-[15px] font-semibold text-ink-950 hover:bg-pulse-100">Open the demo clinic</Link>
-              <button onClick={openPia} className="flex h-12 items-center rounded-xl px-6 text-[15px] font-semibold text-white ring-1 ring-white/25 hover:bg-ink-800">Book a walkthrough</button>
+              <Link href="/signup/" className="flex h-12 items-center rounded-xl px-6 text-[15px] font-semibold text-white ring-1 ring-white/25 hover:bg-ink-800">Start free trial</Link>
             </div>
-            <p className="mt-6 text-[14px] text-ink-300">14-day free trial. Live in a day. No app for patients to install.</p>
+            <p className="mt-6 text-[14px] text-ink-300">14-day free trial, no card needed. Want a guided tour? <button onClick={openPia} className="font-semibold text-white underline-offset-2 hover:underline">Book a walkthrough</button></p>
           </div>
           <LiveDesk />
         </section>
@@ -184,10 +185,10 @@ export default function Home() {
                 <ul className={`mt-6 grid gap-2.5 text-[15px] ${p.featured ? "text-ink-100" : "text-ink-700"}`}>
                   {p.items.map((it) => <li key={it} className="flex gap-2.5"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pulse-500" />{it}</li>)}
                 </ul>
-                <button onClick={openPia}
-                  className={`mt-8 h-12 rounded-xl text-[15px] font-semibold transition ${p.featured ? "bg-pulse-500 text-ink-950 hover:bg-pulse-100" : "bg-ink-900 text-white hover:bg-ink-800"}`}>
+                <Link href="/signup/"
+                  className={`mt-8 flex h-12 items-center justify-center rounded-xl text-[15px] font-semibold transition ${p.featured ? "bg-pulse-500 text-ink-950 hover:bg-pulse-100" : "bg-ink-900 text-white hover:bg-ink-800"}`}>
                   Start 14-day free trial
-                </button>
+                </Link>
               </div>
             ))}
           </div>
@@ -238,8 +239,10 @@ export default function Home() {
           <div>
             <p className="font-semibold text-white">Product</p>
             <p className="mt-3"><Link href="/login/?demo=1" className="hover:text-white">Live demo</Link></p>
+            <p className="mt-1"><Link href="/signup/" className="hover:text-white">Create an account</Link></p>
             <p className="mt-1"><Link href="/login/" className="hover:text-white">Clinic sign-in</Link></p>
             <p className="mt-1"><a href="#pricing" className="hover:text-white">Pricing</a></p>
+            <p className="mt-1"><Link href="/terms/" className="hover:text-white">Terms</Link> · <Link href="/privacy/" className="hover:text-white">Privacy</Link></p>
           </div>
         </div>
         <p className="border-t border-ink-800 px-5 py-5 text-center text-[13px]">© {new Date().getFullYear()} {SITE.name} · {SITE.domain}</p>

@@ -1,10 +1,12 @@
 "use client";
 
-import { CalendarX2 } from "lucide-react";
+import { CalendarX2, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { Button, ErrorNote, Field, fmtTime, inputCls, Loading, Modal, PageHeader, Panel, rupees, Toast, todayISO, useApi } from "@/components/ui";
 import { api } from "@/lib/api";
 import type { Doctor } from "@/lib/types";
+import { blankDoctor, DoctorForm, doctorProblem } from "@/components/DoctorForm";
+import { doctorToInput, type DoctorInput } from "@/lib/demo";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -12,13 +14,22 @@ export default function DoctorsPage() {
   const { data, error, loading, reload } = useApi<Doctor[]>("/doctors");
   const [leaveFor, setLeaveFor] = useState<Doctor | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [editing, setEditing] = useState<{ id: number | null; value: DoctorInput } | null>(null);
 
   if (loading && !data) return <Loading />;
   if (error && !data) return <ErrorNote message={error} onRetry={reload} />;
 
   return (
     <>
-      <PageHeader title="Doctors & timings" subtitle="The assistant only offers times from these schedules." />
+      <PageHeader title="Doctors & timings" subtitle="The assistant only offers times from these schedules."
+        actions={<Button variant="go" onClick={() => setEditing({ id: null, value: blankDoctor() })}><Plus size={17} />Add doctor</Button>} />
+      {data?.length === 0 && (
+        <Panel className="p-10 text-center">
+          <p className="font-display text-[20px] font-bold">No doctors yet</p>
+          <p className="mt-2 text-[14px] text-ink-500">Add your first doctor with their fee and timings. Patients can then book with them.</p>
+          <Button variant="go" className="mt-5" onClick={() => setEditing({ id: null, value: blankDoctor() })}><Plus size={17} />Add doctor</Button>
+        </Panel>
+      )}
       <div className="grid gap-5 lg:grid-cols-2">
         {data?.map((d) => {
           const byDay = DAYS.map((_, w) => d.sessions?.filter((s) => s.weekday === w) ?? []);
@@ -32,7 +43,10 @@ export default function DoctorsPage() {
                   <h2 className="font-display text-[19px] font-bold">{d.name}</h2>
                   <p className="text-[13px] text-ink-500">{d.speciality} · {d.department?.name}</p>
                 </div>
-                <Button size="sm" variant="ghost" onClick={() => setLeaveFor(d)}><CalendarX2 size={15} />Mark leave</Button>
+                <div className="flex flex-wrap justify-end gap-1">
+                  <Button size="sm" variant="ghost" onClick={() => setEditing({ id: d.id, value: doctorToInput(d) })}><Pencil size={15} />Edit</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setLeaveFor(d)}><CalendarX2 size={15} />Mark leave</Button>
+                </div>
               </div>
               <dl className="mt-5 grid grid-cols-3 gap-3 text-[13px]">
                 <div><dt className="text-ink-500">Consultation</dt><dd className="font-semibold tabular">{rupees(d.fee)}</dd></div>
@@ -55,6 +69,7 @@ export default function DoctorsPage() {
           );
         })}
       </div>
+      <EditDoctorModal editing={editing} onClose={() => setEditing(null)} onSaved={(m) => { setToast(m); reload(); }} />
       <LeaveModal doctor={leaveFor} onClose={() => setLeaveFor(null)} onDone={(m) => setToast(m)} />
       <Toast message={toast} onDone={() => setToast(null)} />
     </>
@@ -92,6 +107,55 @@ function LeaveModal({ doctor, onClose, onDone }: { doctor: Doctor | null; onClos
           <Button type="submit" variant="primary" busy={busy}>Save leave and inform patients</Button>
         </div>
       </form>
+    </Modal>
+  );
+}
+
+function EditDoctorModal({ editing, onClose, onSaved }: { editing: { id: number | null; value: DoctorInput } | null; onClose: () => void; onSaved: (m: string) => void }) {
+  const [value, setValue] = useState<DoctorInput>(blankDoctor());
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [key, setKey] = useState<string>("");
+  const k = editing ? `${editing.id ?? "new"}` : "";
+  if (editing && key !== k) { setKey(k); setValue(editing.value); setError(null); }
+  if (!editing) return null;
+
+  async function save() {
+    const p = doctorProblem(value);
+    if (p) return setError(p);
+    setBusy(true);
+    try {
+      if (editing!.id) await api(`/doctors/${editing!.id}`, { method: "PUT", body: value });
+      else await api("/doctors", { method: "POST", body: value });
+      onSaved(editing!.id ? `${value.name} updated` : `${value.name} added`);
+      setKey("");
+      onClose();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Couldn't save.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove() {
+    if (!editing?.id || !confirm(`Remove ${editing.value.name}? Patients will no longer be able to book with them.`)) return;
+    await api(`/doctors/${editing.id}`, { method: "DELETE" });
+    onSaved(`${editing.value.name} removed`);
+    setKey("");
+    onClose();
+  }
+
+  return (
+    <Modal open onClose={() => { setKey(""); onClose(); }} title={editing.id ? `Edit ${editing.value.name}` : "Add a doctor"} wide>
+      <DoctorForm value={value} onChange={setValue} />
+      {error && <p role="alert" className="mt-4 rounded-xl bg-coral-100 px-4 py-3 text-[14px] text-coral-600">{error}</p>}
+      <div className="mt-6 flex items-center justify-between gap-2">
+        {editing.id ? <Button variant="ghost" className="text-coral-600" onClick={remove}>Remove doctor</Button> : <span />}
+        <div className="flex gap-2">
+          <Button variant="ghost" onClick={() => { setKey(""); onClose(); }}>Cancel</Button>
+          <Button variant="go" busy={busy} onClick={save}>{editing.id ? "Save changes" : "Add doctor"}</Button>
+        </div>
+      </div>
     </Modal>
   );
 }

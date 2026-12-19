@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 
 // ---- Public -------------------------------------------------------------
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:20,1');
+Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:10,1');
+Route::post('auth/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1');
 
 Route::get('webhooks/whatsapp', [WebhookController::class, 'verify']);
 Route::post('webhooks/whatsapp', [WebhookController::class, 'receive']);
@@ -28,6 +31,9 @@ Route::get('leads', [PiaController::class, 'leads'])->middleware('auth:sanctum')
 Route::middleware(['auth:sanctum', 'tenant'])->group(function () {
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
+    Route::put('auth/profile', [AuthController::class, 'updateProfile']);
+    Route::put('auth/password', [AuthController::class, 'changePassword']);
+    Route::delete('auth/account', [AuthController::class, 'deleteAccount']);
 
     Route::get('dashboard', DashboardController::class);
 
@@ -78,6 +84,8 @@ Route::middleware(['auth:sanctum', 'tenant'])->group(function () {
         Route::post('settings/kb', [SettingsController::class, 'saveKb']);
         Route::delete('settings/kb/{article}', [SettingsController::class, 'deleteKb']);
         Route::post('settings/staff', [SettingsController::class, 'saveStaff']);
+        Route::delete('settings/staff/{user}', [SettingsController::class, 'deleteStaff']);
+        Route::post('onboarding/complete', [SettingsController::class, 'completeOnboarding']);
         Route::post('patients/{patient}/erase', [PatientController::class, 'erase']);
     });
 });

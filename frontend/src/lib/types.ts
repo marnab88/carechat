@@ -6,7 +6,12 @@ export interface User {
   email: string;
   role: Role;
   doctor_id: number | null;
-  tenant: { id: number; name: string; slug: string; type: string; plan: string; wa_display_number: string | null } | null;
+  phone?: string | null;
+  created_at?: string | null;
+  tenant: {
+    id: number; name: string; slug: string; type: string; plan: string; wa_display_number: string | null;
+    onboarded?: boolean; trial_ends_at?: string | null; city?: string | null;
+  } | null;
 }
 
 export type ApptStatus =

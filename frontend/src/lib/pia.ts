@@ -10,7 +10,7 @@ import { SITE } from "./site";
 export interface PiaAnswer {
   text: string;
   chips?: string[];
-  action?: "lead" | "human" | "demo";
+  action?: "lead" | "human" | "demo" | "signup";
 }
 
 interface Entry {
@@ -58,8 +58,8 @@ export const KB: Entry[] = [
     id: "trial",
     keys: ["trial", "free", "try", "start free", "start free trial", "sign up", "signup", "register"],
     answer: {
-      text: `You get 14 days free with a test number, no card needed. Share a few details and our team will set it up with your doctors and timings — most clinics are live within a day.`,
-      action: "lead",
+      text: `You get 14 days free, no card needed. Create your clinic account, add your doctors and timings, and you'll see your own live queue and WhatsApp inbox in about 2 minutes. Opening sign-up for you…`,
+      action: "signup",
     },
   },
   {

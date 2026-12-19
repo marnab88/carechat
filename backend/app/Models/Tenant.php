@@ -19,6 +19,7 @@ class Tenant extends Model
             'settings' => 'array',
             'wa_access_token' => 'encrypted',
             'trial_ends_at' => 'datetime',
+            'onboarded_at' => 'datetime',
         ];
     }
 
