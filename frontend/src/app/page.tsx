@@ -1,11 +1,12 @@
 "use client";
 
-import { Check, Clock3, Lock, MapPin, QrCode, ShieldCheck, Smartphone, Stethoscope, X } from "lucide-react";
+import { ArrowRight, Check, Clock3, Lock, MapPin, QrCode, ShieldCheck, Smartphone, Stethoscope, X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
+import { HeroSimulator } from "@/components/site/HeroSimulator";
 import {
-  BookingMock, DelayMock, HeroStage, PaymentMock, QueueMock, ReminderMock, ReportMock, SafetyMock, VoiceMock,
+  BookingMock, DelayMock, PaymentMock, QueueMock, ReminderMock, ReportMock, SafetyMock, VoiceMock,
 } from "@/components/site/Mockups";
 import { openPia, Pia } from "@/components/site/Pia";
 import { SITE, waLink } from "@/lib/site";
@@ -70,52 +71,72 @@ export default function Home() {
   return (
     <div className="bg-paper text-ink-900">
       {/* ---------- Hero ---------- */}
-      <div className="relative overflow-hidden bg-ink-900 text-white">
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-56 h-[720px] w-[720px] rounded-full bg-[radial-gradient(circle,rgba(22,192,122,0.24),transparent_62%)]" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-72 -left-24 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(255,157,28,0.13),transparent_62%)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000,transparent_75%)]" />
+      <div className="relative overflow-hidden border-b border-ink-100 bg-[linear-gradient(180deg,#eef7f3_0%,#f5f9f8_60%,#ffffff_100%)]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(12,42,49,0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000_30%,transparent_85%)]" />
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(22,192,122,0.18),transparent_62%)]" />
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,181,71,0.12),transparent_62%)]" />
 
-        <header className="relative mx-auto flex max-w-[1240px] items-center gap-6 px-5 py-5 sm:px-8">
-          <Link href="/" aria-label="CareChat home"><Logo tone="light" /></Link>
-          <nav className="ml-6 hidden gap-7 text-[14px] text-ink-100/80 md:flex" aria-label="Sections">
-            <a href="#features" className="hover:text-white">Features</a>
-            <a href="#compare" className="hover:text-white">Why CareChat</a>
-            <a href="#pricing" className="hover:text-white">Pricing</a>
-            <a href="#faq" className="hover:text-white">FAQ</a>
+        <header className="relative mx-auto flex max-w-[1280px] items-center gap-6 px-5 py-5 sm:px-8">
+          <Link href="/" aria-label="CareChat home"><Logo /></Link>
+          <nav className="ml-6 hidden gap-7 text-[14px] font-medium text-ink-700 md:flex" aria-label="Sections">
+            <a href="#features" className="hover:text-ink-900">Features</a>
+            <a href="#compare" className="hover:text-ink-900">Why CareChat</a>
+            <a href="#pricing" className="hover:text-ink-900">Pricing</a>
+            <a href="#faq" className="hover:text-ink-900">FAQ</a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <Link href="/login/" className="hidden h-10 items-center rounded-xl px-4 text-[14px] font-medium text-ink-100 hover:bg-ink-800 sm:flex">Sign in</Link>
-            <Link href="/signup/" className="hidden h-10 items-center rounded-xl px-4 text-[14px] font-medium text-white ring-1 ring-white/25 hover:bg-ink-800 lg:flex">Start free trial</Link>
-            <Link href="/login/?demo=1" className="flex h-10 items-center rounded-xl bg-pulse-500 px-4 text-[14px] font-semibold text-ink-950 hover:bg-pulse-100">Try the live demo</Link>
+            <Link href="/login/" className="hidden h-10 items-center rounded-xl px-4 text-[14px] font-medium text-ink-700 hover:bg-white sm:flex">Sign in</Link>
+            <Link href="/signup/" className="hidden h-10 items-center rounded-xl bg-white px-4 text-[14px] font-semibold text-ink-900 ring-1 ring-ink-100 hover:ring-ink-300 lg:flex">Start free trial</Link>
+            <Link href="/login/?demo=1" className="flex h-10 items-center rounded-xl bg-ink-900 px-4 text-[14px] font-semibold text-white hover:bg-ink-800">Try the live demo</Link>
           </div>
         </header>
 
-        <section className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-6 lg:pb-24 lg:pt-12">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/8 py-1.5 pl-2 pr-3.5 text-[13px] text-ink-100 ring-1 ring-white/15">
-              <span className="rounded-full bg-amber-led px-2 py-0.5 text-[11px] font-bold text-ink-950">For clinics &amp; hospitals</span>
-              WhatsApp front desk, made in India
+        <section className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:pb-20 lg:pt-12">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[12.5px] font-semibold text-ink-700 ring-1 ring-ink-100">
+              <span className="h-2 w-2 rounded-full bg-pulse-500" />AI front desk for clinics and hospitals
             </p>
-            <h1 className="mt-6 font-display text-[46px] font-bold leading-[1] tracking-[-0.03em] sm:text-[66px]">
-              The front desk your patients already have open.
+            <h1 className="mt-6 font-display text-[46px] font-bold leading-[0.98] tracking-[-0.035em] text-ink-900 sm:text-[68px]">
+              Every WhatsApp answered. <span className="text-[#5f8c85]">Every OPD slot filled.</span>
             </h1>
-            <p className="mt-6 max-w-[33rem] text-[18px] leading-relaxed text-ink-100/80">
-              CareChat answers your clinic&apos;s WhatsApp day and night. It books appointments, gives OPD tokens, sends reminders and
-              reports, in your patients&apos; own language. Your reception sees every booking and queue move live.
+            <p className="mt-6 max-w-[34rem] text-[18px] leading-relaxed text-ink-700">
+              CareChat is the AI receptionist on your clinic&apos;s WhatsApp. It books appointments and OPD tokens, shares the live queue,
+              sends reminders and reports, and understands voice notes in Hindi, Odia and other Indian languages. Live in a day.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/login/?demo=1" className="flex h-[52px] items-center rounded-xl bg-pulse-500 px-6 text-[16px] font-semibold text-ink-950 shadow-[0_12px_30px_-10px_rgba(31,181,143,0.7)] hover:bg-pulse-100">Open the demo clinic</Link>
-              <Link href="/signup/" className="flex h-[52px] items-center rounded-xl bg-white/5 px-6 text-[16px] font-semibold text-white ring-1 ring-white/25 hover:bg-white/10">Start 14-day free trial</Link>
+              <Link href="/login/?demo=1" className="flex h-[52px] items-center gap-2 rounded-xl bg-ink-900 px-6 text-[16px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(12,42,49,0.6)] hover:bg-ink-800">
+                Open the demo clinic <ArrowRight size={18} aria-hidden />
+              </Link>
+              <Link href="/signup/" className="flex h-[52px] items-center rounded-xl bg-white px-6 text-[16px] font-semibold text-ink-900 ring-1 ring-ink-100 hover:ring-ink-300">Start 14-day free trial</Link>
             </div>
-            <p className="mt-5 text-[14px] text-ink-300">No card needed. Prefer a guided tour? <button onClick={openPia} className="font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">Book a walkthrough</button></p>
-            <ul className="mt-10 grid max-w-[34rem] gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-[13.5px] text-ink-100/85 sm:grid-cols-3">
-              <li className="flex items-center gap-2"><ShieldCheck size={17} className="shrink-0 text-pulse-500" aria-hidden />Official WhatsApp Business API</li>
-              <li className="flex items-center gap-2"><MapPin size={17} className="shrink-0 text-pulse-500" aria-hidden />Patient data stored in India</li>
-              <li className="flex items-center gap-2"><Smartphone size={17} className="shrink-0 text-pulse-500" aria-hidden />No app for patients to install</li>
+            <p className="mt-5 text-[14px] text-ink-500">
+              Prefer a chat? <a href={waLink("Hi CareChat team, I'd like to know more for my clinic.")} target="_blank" rel="noopener" className="font-semibold text-ink-900 underline underline-offset-4 decoration-ink-300 hover:decoration-ink-900">Talk to us on WhatsApp</a>{" "}
+              or <button onClick={openPia} className="font-semibold text-ink-900 underline underline-offset-4 decoration-ink-300 hover:decoration-ink-900">ask Pia</button>.
+            </p>
+            <ul className="mt-10 grid max-w-[34rem] gap-x-6 gap-y-3 border-t border-ink-100 pt-6 text-[13.5px] text-ink-700 sm:grid-cols-3">
+              <li className="flex items-center gap-2"><ShieldCheck size={17} className="shrink-0 text-pulse-600" aria-hidden />Official WhatsApp Business API</li>
+              <li className="flex items-center gap-2"><MapPin size={17} className="shrink-0 text-pulse-600" aria-hidden />Patient data stored in India</li>
+              <li className="flex items-center gap-2"><Smartphone size={17} className="shrink-0 text-pulse-600" aria-hidden />No app for patients to install</li>
             </ul>
           </div>
-          <HeroStage />
+          <HeroSimulator />
         </section>
+
+        <div className="relative mx-auto max-w-[1280px] px-5 pb-14 sm:px-8">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-ink-100 ring-1 ring-ink-100 lg:grid-cols-4">
+            {[
+              ["24×7", "replies, including nights and Sundays"],
+              ["< 5 sec", "to answer a patient on WhatsApp"],
+              ["10+", "Indian languages, typed or spoken"],
+              ["1 day", "from sign-up to your first booking"],
+            ].map(([k, v]) => (
+              <div key={k} className="bg-white px-6 py-5">
+                <dt className="font-display text-[30px] font-extrabold leading-none text-ink-900 tabular">{k}</dt>
+                <dd className="mt-1.5 text-[13.5px] text-ink-500">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
 
       {/* ---------- Languages ---------- */}
