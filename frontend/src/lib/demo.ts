@@ -287,7 +287,14 @@ function ws(tenantId: number): Store {
   } else {
     try {
       const raw = localStorage.getItem(wsKey(tenantId));
-      if (raw) store = rollForward(JSON.parse(raw) as Store);
+      const saved = raw ? (JSON.parse(raw) as Store) : null;
+      // Only trust a saved workspace that has every list the screens read.
+      if (saved && [saved.doctors, saved.patients, saved.appts, saved.convs, saved.trend].every(Array.isArray) && saved.settings?.clinic) {
+        saved.msgs ??= {};
+        saved.settings.kb ??= [];
+        saved.settings.departments ??= [];
+        store = rollForward(saved);
+      }
     } catch { /* ignore */ }
     if (!store) {
       const t = local.getTenant(tenantId);

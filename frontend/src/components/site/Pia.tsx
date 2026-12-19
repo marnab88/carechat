@@ -53,7 +53,8 @@ export function Pia() {
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(STORE);
-      if (saved) setMsgs(JSON.parse(saved));
+      const parsed = saved ? JSON.parse(saved) : null;
+      if (Array.isArray(parsed) && parsed.every((m) => m && typeof m.text === "string")) setMsgs(parsed);
     } catch { /* storage unavailable */ }
     const t = setTimeout(() => setNudge(true), 6000);
     const openEvt = () => setOpen(true);

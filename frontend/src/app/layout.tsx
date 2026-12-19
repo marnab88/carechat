@@ -22,8 +22,12 @@ export const viewport: Viewport = { themeColor: "#0c2a31" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    // translate="no": browser page-translation rewrites text nodes, which makes React crash when switching pages.
+    <html lang="en" translate="no">
+      <head>
+        <meta name="google" content="notranslate" />
+      </head>
+      <body className="notranslate">{children}</body>
     </html>
   );
 }

@@ -43,7 +43,10 @@ const KEY = "carechat_accounts_v1";
 function read(): DB {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as DB;
+    const db = raw ? (JSON.parse(raw) as Partial<DB>) : null;
+    if (db && Array.isArray(db.users) && Array.isArray(db.tenants)) {
+      return { users: db.users, tenants: db.tenants, resets: Array.isArray(db.resets) ? db.resets : [], seq: Number(db.seq) || 1000 };
+    }
   } catch { /* storage unavailable */ }
   return { users: [], tenants: [], resets: [], seq: 1000 };
 }
