@@ -139,11 +139,23 @@ body {
 @keyframes track-dot { 0% { left: calc(16.66% - 7px); } 100% { left: calc(83.33% - 7px); } }
 .track-dot { animation: track-dot 4s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate; }
 
+/* Sign-up: aurora, hologram sweep, button shine */
+@keyframes aurora-a { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(80px, 60px) scale(1.15); } }
+@keyframes aurora-b { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-90px, -50px) scale(1.1); } }
+@keyframes aurora-c { 0%, 100% { transform: translate(0, 0); opacity: 0.8; } 50% { transform: translate(-60px, 70px); opacity: 1; } }
+.aurora-a { animation: aurora-a 16s ease-in-out infinite; }
+.aurora-b { animation: aurora-b 19s ease-in-out infinite; }
+.aurora-c { animation: aurora-c 13s ease-in-out infinite; }
+@keyframes holo-sweep { 0% { transform: translateX(0); } 100% { transform: translateX(400%); } }
+.holo-sweep { animation: holo-sweep 4.5s ease-in-out infinite; }
+.btn-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%); transform: translateX(-120%); animation: btn-shine 3.2s ease-in-out infinite; }
+@keyframes btn-shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
 @keyframes progress-fill { from { width: 0%; } to { width: 100%; } }
 .progress-fill { animation: progress-fill linear both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee, .icon-pop, .icon-bob, .icon-ring, .icon-shake, .icon-flip, .progress-fill, .swap-a, .swap-b, .chip-on, .qr-scan, .track-dot { animation: none !important; }
+  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee, .icon-pop, .icon-bob, .icon-ring, .icon-shake, .icon-flip, .progress-fill, .swap-a, .swap-b, .chip-on, .qr-scan, .track-dot, .aurora-a, .aurora-b, .aurora-c, .holo-sweep, .btn-shine::after { animation: none !important; }
   .swap-a { opacity: 0; }
 }
 
