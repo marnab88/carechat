@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowRight, Check, Lock, MapPin, QrCode, ShieldCheck, Smartphone, Stethoscope, X } from "lucide-react";
+import { ArrowRight, Lock, MapPin, QrCode, ShieldCheck, Smartphone, Stethoscope } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { DayAtDesk } from "@/components/site/DayAtDesk";
 import { HeroSimulator } from "@/components/site/HeroSimulator";
+import { PricingPlans } from "@/components/site/PricingPlans";
 import {
   BookingMock, DelayMock, PaymentMock, QueueMock, ReminderMock, ReportMock, SafetyMock, VoiceMock,
 } from "@/components/site/Mockups";
@@ -28,23 +29,6 @@ const TILES: { title: string; text: string; mock: ReactNode; span: string }[] = 
   { title: "Never plays doctor", text: "No medical advice. Symptoms go to your staff with the full chat, and emergency words bring up 108 at once.", mock: <SafetyMock />, span: "lg:col-span-2" },
 ];
 
-type Cell = true | false | string;
-const COMPARE: { row: string; phone: Cell; generic: Cell; us: Cell }[] = [
-  { row: "Answers patients at 11 PM", phone: false, generic: true, us: true },
-  { row: "Books into your doctors' real timings, slots and tokens", phone: "By hand", generic: "Build it yourself", us: true },
-  { row: "Live OPD token queue on the patient's phone", phone: false, generic: false, us: true },
-  { row: "Tells every waiting patient when the doctor is late", phone: "One call at a time", generic: false, us: "One tap" },
-  { row: "Medical questions and emergencies go to your staff", phone: true, generic: "Depends on setup", us: "Built in" },
-  { row: "Reception screen with Call next and walk-in tokens", phone: false, generic: false, us: true },
-  { row: "Ready for a clinic on day one", phone: true, generic: "Weeks of flow building", us: true },
-];
-
-const PLANS = [
-  { name: "Starter", price: "₹1,499", for: "Solo doctor clinics", items: ["1 doctor, 2 staff logins", "300 AI conversations a month", "Booking, tokens, reminders", "Team inbox and daily summary"] },
-  { name: "Clinic", price: "₹3,499", for: "Polyclinics, dental, child care", items: ["Up to 5 doctors, 8 staff", "1,500 AI conversations a month", "UPI booking fee and refunds", "Recall and follow-up messages", "Google review requests"], featured: true },
-  { name: "Hospital", price: "₹8,999+", for: "Nursing homes and hospitals", items: ["Unlimited doctors", "Departments and branches on one number", "API for your hospital software", "Priority support"] },
-];
-
 const FAQ = [
   { q: "Do patients need to download an app?", a: "No. Everything happens in WhatsApp, which your patients already use every day." },
   { q: "Can the assistant give wrong medical advice?", a: "It doesn't give medical advice at all. Anything about symptoms, medicines or reports is handed to your staff with the full chat, and emergency words trigger the 108 ambulance number immediately." },
@@ -53,12 +37,6 @@ const FAQ = [
   { q: "We already use clinic software. Do we have to switch?", a: "No. CareChat can run on its own or connect to your existing system through our API, so bookings and reports flow both ways." },
   { q: "How long does setup take?", a: "Most clinics are live within a day. We set it up with you on a call — no technical knowledge needed." },
 ];
-
-function Mark({ v }: { v: Cell }) {
-  if (v === true) return <span className="inline-grid h-7 w-7 place-items-center rounded-full bg-pulse-100 text-pulse-700"><Check size={16} strokeWidth={2.6} aria-label="Yes" /></span>;
-  if (v === false) return <span className="inline-grid h-7 w-7 place-items-center rounded-full bg-ink-100/70 text-ink-500"><X size={15} strokeWidth={2.4} aria-label="No" /></span>;
-  return <span className="text-[13px] leading-snug">{v}</span>;
-}
 
 export default function Home() {
   return (
@@ -69,7 +47,7 @@ export default function Home() {
           <Link href="/" aria-label="CareChat home"><Logo size="lg" /></Link>
           <nav className="ml-6 hidden gap-7 text-[14px] font-medium text-ink-700 md:flex" aria-label="Sections">
             <a href="#features" className="hover:text-ink-900">Features</a>
-            <a href="#compare" className="hover:text-ink-900">Why CareChat</a>
+            <a href="#how" className="hover:text-ink-900">How it works</a>
             <a href="#pricing" className="hover:text-ink-900">Pricing</a>
             <a href="#faq" className="hover:text-ink-900">FAQ</a>
           </nav>
@@ -235,41 +213,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Comparison ---------- */}
-      <section id="compare" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
-        <h2 className="max-w-3xl font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">Built for an OPD, not for an online shop.</h2>
-        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-700">
-          Most WhatsApp tools are made for selling. CareChat knows doctors, timings, tokens and waiting rooms from the first day.
-        </p>
-        <div className="mt-12 overflow-x-auto rounded-3xl bg-white ring-1 ring-ink-100">
-          <table className="w-full min-w-[720px] text-left">
-            <thead>
-              <tr className="border-b border-ink-100 text-[13px]">
-                <th scope="col" className="px-6 py-5 font-semibold text-ink-500">What your clinic needs</th>
-                <th scope="col" className="w-[17%] px-4 py-5 text-center font-semibold text-ink-500">Phone and register</th>
-                <th scope="col" className="w-[17%] px-4 py-5 text-center font-semibold text-ink-500">General WhatsApp chatbot</th>
-                <th scope="col" className="w-[19%] bg-ink-900 px-4 py-5 text-center font-semibold text-white">
-                  <span className="inline-flex items-center gap-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/brand/carechat-mark.png" alt="" className="h-5 w-5" />CareChat
-                  </span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARE.map((c) => (
-                <tr key={c.row} className="border-b border-ink-100 last:border-0">
-                  <th scope="row" className="px-6 py-4 text-[15px] font-medium text-ink-900">{c.row}</th>
-                  <td className="px-4 py-4 text-center text-ink-500"><Mark v={c.phone} /></td>
-                  <td className="px-4 py-4 text-center text-ink-500"><Mark v={c.generic} /></td>
-                  <td className="bg-ink-900 px-4 py-4 text-center font-semibold text-white"><Mark v={c.us} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       {/* ---------- How it works ---------- */}
       <section id="how" className="scroll-mt-24 border-y border-ink-100 bg-white">
         <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
@@ -302,25 +245,17 @@ export default function Home() {
       </section>
 
       {/* ---------- Pricing ---------- */}
-      <section id="pricing" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
-        <h2 className="font-display text-[36px] font-bold tracking-[-0.025em] sm:text-[46px]">Simple monthly plans</h2>
-        <p className="mt-3 max-w-2xl text-[16px] text-ink-700">Prices are per month plus GST. WhatsApp message charges from Meta are passed on at cost. Pay yearly and get 2 months free.</p>
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {PLANS.map((p) => (
-            <div key={p.name} className={`relative flex flex-col rounded-3xl p-7 ${p.featured ? "bg-ink-900 text-white shadow-[0_40px_80px_-40px_rgba(12,42,49,0.8)] lg:-my-3 lg:py-10" : "bg-white ring-1 ring-ink-100"}`}>
-              {p.featured && <span className="absolute right-6 top-6 rounded-full bg-amber-led px-3 py-1 text-[12px] font-bold text-ink-950">Best for most clinics</span>}
-              <h3 className="font-display text-[22px] font-bold">{p.name}</h3>
-              <p className={`text-[14px] ${p.featured ? "text-ink-300" : "text-ink-500"}`}>{p.for}</p>
-              <p className={`mt-6 font-display text-[46px] font-extrabold leading-none tabular ${p.featured ? "text-amber-led" : ""}`}>{p.price}<span className={`ml-1 text-[15px] font-medium ${p.featured ? "text-ink-300" : "text-ink-500"}`}>/month</span></p>
-              <ul className={`mt-6 grid gap-2.5 text-[15px] ${p.featured ? "text-ink-100" : "text-ink-700"}`}>
-                {p.items.map((it) => <li key={it} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-pulse-500" aria-hidden />{it}</li>)}
-              </ul>
-              <Link href="/signup/"
-                className={`mt-8 flex h-12 items-center justify-center rounded-xl text-[15px] font-semibold transition ${p.featured ? "bg-pulse-500 text-ink-950 hover:bg-pulse-100" : "bg-ink-900 text-white hover:bg-ink-800"}`}>
-                Start 14-day free trial
-              </Link>
-            </div>
-          ))}
+      <section id="pricing" className="relative scroll-mt-24 overflow-hidden bg-ink-950 text-white">
+        <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(31,181,143,0.28),transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-[38px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">Simple monthly plans</h2>
+            <p className="mt-4 text-[17px] text-ink-100/80">Start free for 14 days. Pick a plan when you&apos;re sure it works for your clinic.</p>
+          </div>
+          <div className="mt-10">
+            <PricingPlans />
+          </div>
         </div>
       </section>
 

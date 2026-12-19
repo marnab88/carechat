@@ -7,7 +7,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 /* One clinic day, two ways. Each moment plays a small "without" scene and the WhatsApp chat that replaces it. Sample data. */
 
-const STEP_MS = 8000;
+const STEP_MS = 4500;
+const PACE = 0.5; // scene animations are compressed to fit the shorter step
 
 type Moment = {
   time: string;
@@ -16,7 +17,7 @@ type Moment = {
   with: { title: string; chat: ReactNode; result: string };
 };
 
-const d = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
+const d = (ms: number): CSSProperties => ({ animationDelay: `${Math.round(ms * PACE)}ms` });
 
 function In({ at, children, className = "" }: { at: number; children: ReactNode; className?: string }) {
   return <div className={`hero-reveal ${className}`} style={d(at)}>{children}</div>;
