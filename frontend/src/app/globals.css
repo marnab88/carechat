@@ -115,11 +115,23 @@ body {
 .marquee { animation: marquee 42s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
 
+/* Feature icons: each moves in its own way while its feature is playing */
+@keyframes icon-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes icon-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes icon-ring { 0%, 60%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-14deg); } }
+@keyframes icon-shake { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-1.5px) rotate(-8deg); } 75% { transform: translateX(1.5px) rotate(8deg); } }
+@keyframes icon-flip { 0%, 100% { transform: rotateY(0); } 50% { transform: rotateY(180deg); } }
+.icon-pop { animation: icon-pop 1.4s ease-in-out infinite; }
+.icon-bob { animation: icon-bob 1.2s ease-in-out infinite; }
+.icon-ring { animation: icon-ring 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+.icon-shake { animation: icon-shake 0.9s ease-in-out infinite; }
+.icon-flip { animation: icon-flip 2s ease-in-out infinite; }
+
 @keyframes progress-fill { from { width: 0%; } to { width: 100%; } }
 .progress-fill { animation: progress-fill linear both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee { animation: none !important; }
+  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee, .icon-pop, .icon-bob, .icon-ring, .icon-shake, .icon-flip, .progress-fill { animation: none !important; }
 }
 
 /* WhatsApp-style chat wallpaper, kept very faint */

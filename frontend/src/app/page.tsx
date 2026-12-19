@@ -5,28 +5,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { DayAtDesk } from "@/components/site/DayAtDesk";
+import { FeatureFlow } from "@/components/site/FeatureFlow";
 import { HeroSimulator } from "@/components/site/HeroSimulator";
 import { PricingPlans } from "@/components/site/PricingPlans";
-import {
-  BookingMock, DelayMock, PaymentMock, QueueMock, ReminderMock, ReportMock, SafetyMock, VoiceMock,
-} from "@/components/site/Mockups";
 import { openPia, Pia } from "@/components/site/Pia";
 import { SITE, waLink } from "@/lib/site";
 
 const GREETINGS: [string, string][] = [
   ["नमस्ते", "Hindi"], ["ନମସ୍କାର", "Odia"], ["নমস্কার", "Bengali"], ["வணக்கம்", "Tamil"], ["నమస్కారం", "Telugu"],
   ["नमस्कार", "Marathi"], ["ನಮಸ್ಕಾರ", "Kannada"], ["നമസ്കാരം", "Malayalam"], ["નમસ્તે", "Gujarati"], ["ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "Punjabi"], ["Hello", "English"],
-];
-
-const TILES: { title: string; text: string; mock: ReactNode; span: string }[] = [
-  { title: "Booking in a few taps", text: "Patients pick the doctor, the day and a time or token inside WhatsApp. Family members are booked from the same number, each with their own history.", mock: <BookingMock />, span: "lg:col-span-3" },
-  { title: "Live OPD queue on their phone", text: "Every patient sees how many are ahead and roughly how long. They get a message to come in when 3 are left.", mock: <QueueMock />, span: "lg:col-span-3" },
-  { title: "Voice notes, in their language", text: "Hindi, Odia, Bengali, Tamil, Telugu, Marathi and more. Elderly patients just speak.", mock: <VoiceMock />, span: "lg:col-span-2" },
-  { title: "Fewer no-shows", text: "A confirm-or-reschedule reminder the day before and a nudge two hours before. Freed slots go to the next patient.", mock: <ReminderMock />, span: "lg:col-span-2" },
-  { title: "Doctor running late?", text: "One tap updates every waiting patient and lets them pick a new time.", mock: <DelayMock />, span: "lg:col-span-2" },
-  { title: "Fee by UPI while booking", text: "Collect the consultation fee in the chat. The money goes to your account and the slot confirms itself.", mock: <PaymentMock />, span: "lg:col-span-2" },
-  { title: "Reports, Rx and bills", text: "Send lab reports and prescriptions on WhatsApp as soon as they're ready.", mock: <ReportMock />, span: "lg:col-span-2" },
-  { title: "Never plays doctor", text: "No medical advice. Symptoms go to your staff with the full chat, and emergency words bring up 108 at once.", mock: <SafetyMock />, span: "lg:col-span-2" },
 ];
 
 const FAQ = [
@@ -150,20 +137,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Features ---------- */}
-      <section id="features" className="scroll-mt-24 border-y border-ink-100 bg-[#eef5f2]">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
-          <h2 className="max-w-3xl font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">
-            Everything your front desk does on the phone, done on WhatsApp.
-          </h2>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            {TILES.map((t) => (
-              <article key={t.title} className={`flex flex-col rounded-3xl bg-white p-5 ring-1 ring-ink-100 ${t.span}`}>
-                <div className="flex min-h-[176px] flex-col justify-center">{t.mock}</div>
-                <h3 className="mt-5 font-display text-[20px] font-bold leading-tight">{t.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{t.text}</p>
-              </article>
-            ))}
+      {/* ---------- Features: automation explorer ---------- */}
+      <section id="features" className="relative scroll-mt-24 overflow-hidden border-y border-ink-100 bg-[linear-gradient(180deg,#e9f5f0_0%,#f5f9f8_100%)]">
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,181,71,0.12),transparent_62%)]" />
+        <div className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
+          <div className="grid gap-5 lg:grid-cols-[1fr_1.05fr] lg:items-end">
+            <h2 className="max-w-xl font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">
+              Everything your front desk does on the phone, done on WhatsApp.
+            </h2>
+            <p className="max-w-lg text-[17px] leading-relaxed text-ink-700 lg:justify-self-end">
+              Each one runs by itself, day and night. Pick an automation to see it work.
+            </p>
+          </div>
+          <div className="mt-12">
+            <FeatureFlow />
           </div>
         </div>
       </section>
