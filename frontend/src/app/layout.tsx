@@ -15,7 +15,6 @@ export const metadata: Metadata = {
     locale: "en_IN",
     type: "website",
   },
-  icons: { icon: "/icon.svg" },
 };
 
 export const viewport: Viewport = { themeColor: "#0c2a31" };

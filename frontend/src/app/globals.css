@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/instrument-sans";
+@import "@fontsource/poppins/latin-700.css";
 
 /*
   CareChat design tokens
@@ -29,6 +30,7 @@
   --color-coral-100: #fde5e0;
 
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
