@@ -10,6 +10,7 @@ import { HeroSimulator } from "@/components/site/HeroSimulator";
 import { LiveInADay } from "@/components/site/LiveInADay";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PricingPlans } from "@/components/site/PricingPlans";
+import { ReceptionLive } from "@/components/site/ReceptionLive";
 import { openPia, Pia } from "@/components/site/Pia";
 import { waLink } from "@/lib/site";
 
@@ -149,47 +150,11 @@ export default function Home() {
       </section>
 
       {/* ---------- Reception view ---------- */}
-      <section className="bg-ink-900 text-white">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
-          <div>
-            <h2 className="font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">Your reception sees it all, live.</h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-ink-100/80">
-              One screen per doctor: who has arrived, who&apos;s inside, who is next. Tap “Call next” and every waiting patient&apos;s
-              WhatsApp updates. Walk-ins get a token in seconds, and chats that need a person land at the top of a shared inbox.
-            </p>
-            <Link href="/login/?demo=1" className="mt-8 inline-flex h-12 items-center rounded-xl bg-amber-led px-6 text-[15px] font-semibold text-ink-950 hover:brightness-105">See the reception screen</Link>
-          </div>
-          <div className="overflow-hidden rounded-2xl shadow-[0_40px_90px_-40px_rgba(0,0,0,0.8)] ring-1 ring-white/10">
-            <div className="led-panel flex items-center gap-4 px-6 py-5">
-              <div className="flex-1">
-                <p className="text-[16px] font-semibold">Dr. Rohan Patnaik</p>
-                <p className="text-[13px] text-ink-300">Paediatrician · 9 of 24 seen</p>
-              </div>
-              <div className="text-right">
-                <p className="led-text text-[12px]">Now serving</p>
-                <p className="led-digits led-digits-sm font-display text-[64px] font-extrabold leading-[0.9] tabular">10</p>
-              </div>
-            </div>
-            <ul className="divide-y divide-ink-100 bg-white text-ink-900">
-              {[
-                ["11", "Aarav Nayak · 6", "Arrived", "~8 min", true],
-                ["12", "Ishita Pradhan · 4", "Arrived", "~16 min", true],
-                ["13", "Riya Das · 9", "On the way", "~24 min", false],
-                ["14", "Kabir Sahu · 2", "Booked on WhatsApp", "~32 min", false],
-              ].map(([tok, name, st, eta, arrived]) => (
-                <li key={tok as string} className="flex items-center gap-4 px-6 py-3.5">
-                  <span className={`grid h-9 w-9 place-items-center rounded-lg font-display font-bold tabular ${arrived ? "bg-pulse-100 text-pulse-700" : "bg-ink-100/60 text-ink-700"}`}>{tok}</span>
-                  <span className="flex-1 text-[14px] font-medium">{name}</span>
-                  <span className="hidden text-[13px] text-ink-500 sm:inline">{st}</span>
-                  <span className="w-16 text-right text-[13px] tabular text-ink-500">{eta}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex items-center justify-between gap-3 bg-paper px-6 py-3.5">
-              <span className="text-[13px] text-ink-500">4 waiting · 2 arrived</span>
-              <span className="rounded-lg bg-ink-900 px-4 py-2 text-[13px] font-semibold text-white">Call next</span>
-            </div>
-          </div>
+      <section className="relative overflow-hidden bg-ink-900 text-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(31,181,143,0.2),transparent_62%)]" />
+        <div className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28">
+          <ReceptionLive />
         </div>
       </section>
 

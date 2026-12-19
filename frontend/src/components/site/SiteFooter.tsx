@@ -41,15 +41,15 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-ink-950 text-ink-300">
       <div aria-hidden className="pointer-events-none absolute -left-32 -top-40 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(31,181,143,0.16),transparent_65%)]" />
 
-      <div className="relative mx-auto max-w-[1240px] px-5 pt-16 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.1fr]">
+      <div className="relative mx-auto max-w-[1240px] px-5 pt-10 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.1fr]">
           {/* Brand */}
           <div>
             <Link href="/" aria-label="CareChat home" className="inline-block"><Logo tone="light" size="lg" /></Link>
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-ink-100/75">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-ink-100/75">
               The WhatsApp front desk for clinics and hospitals in India. Bookings, OPD tokens, reminders and reports — answered day and night.
             </p>
-            <div className="mt-6 flex gap-2.5">
+            <div className="mt-5 flex gap-2.5">
               {SOCIAL.map(({ key, label }) => {
                 const url = SITE.social[key];
                 return (
@@ -95,13 +95,13 @@ export function SiteFooter() {
         </div>
 
         {/* Wordmark */}
-        <p aria-hidden className="pointer-events-none mt-14 select-none whitespace-nowrap text-center font-brand text-[22vw] font-bold leading-[0.8] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(147,181,186,0.18)] lg:text-[230px]">
+        <p aria-hidden className="pointer-events-none -mb-2 mt-6 select-none whitespace-nowrap text-center font-brand text-[18vw] font-bold leading-[0.8] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(147,181,186,0.18)] lg:text-[120px]">
           CareChat
         </p>
       </div>
 
       <div className="relative border-t border-white/10">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-5 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-4 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {year} {SITE.name} · {SITE.domain}</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link href="/terms/" className="hover:text-white">Terms</Link>
