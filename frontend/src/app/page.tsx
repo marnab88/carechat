@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowRight, Lock, MapPin, QrCode, ShieldCheck, Smartphone, Stethoscope } from "lucide-react";
+import { ArrowRight, MapPin, ShieldCheck, Smartphone } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
+import { ContactFaq } from "@/components/site/ContactFaq";
 import { DayAtDesk } from "@/components/site/DayAtDesk";
 import { FeatureFlow } from "@/components/site/FeatureFlow";
 import { HeroSimulator } from "@/components/site/HeroSimulator";
+import { LiveInADay } from "@/components/site/LiveInADay";
 import { PricingPlans } from "@/components/site/PricingPlans";
 import { openPia, Pia } from "@/components/site/Pia";
 import { SITE, waLink } from "@/lib/site";
@@ -14,15 +15,6 @@ import { SITE, waLink } from "@/lib/site";
 const GREETINGS: [string, string][] = [
   ["नमस्ते", "Hindi"], ["ନମସ୍କାର", "Odia"], ["নমস্কার", "Bengali"], ["வணக்கம்", "Tamil"], ["నమస్కారం", "Telugu"],
   ["नमस्कार", "Marathi"], ["ನಮಸ್ಕಾರ", "Kannada"], ["നമസ്കാരം", "Malayalam"], ["નમસ્તે", "Gujarati"], ["ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "Punjabi"], ["Hello", "English"],
-];
-
-const FAQ = [
-  { q: "Do patients need to download an app?", a: "No. Everything happens in WhatsApp, which your patients already use every day." },
-  { q: "Can the assistant give wrong medical advice?", a: "It doesn't give medical advice at all. Anything about symptoms, medicines or reports is handed to your staff with the full chat, and emergency words trigger the 108 ambulance number immediately." },
-  { q: "What about WhatsApp's own charges?", a: "Meta charges per message for reminders and alerts — about 12 paise for a reminder in India. We pass these on at cost and show you the estimate before any broadcast." },
-  { q: "Is patient data safe?", a: "Data is stored in India, encrypted, and visible only to your clinic's team. Patients give consent before anything is saved and can opt out by replying STOP." },
-  { q: "We already use clinic software. Do we have to switch?", a: "No. CareChat can run on its own or connect to your existing system through our API, so bookings and reports flow both ways." },
-  { q: "How long does setup take?", a: "Most clinics are live within a day. We set it up with you on a call — no technical knowledge needed." },
 ];
 
 export default function Home() {
@@ -201,33 +193,16 @@ export default function Home() {
       </section>
 
       {/* ---------- How it works ---------- */}
-      <section id="how" className="scroll-mt-24 border-y border-ink-100 bg-white">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
-          <h2 className="font-display text-[36px] font-bold tracking-[-0.025em] sm:text-[46px]">Live in a day</h2>
-          <ol className="mt-12 grid gap-5 md:grid-cols-3">
-            <Step n={1} title="Connect your WhatsApp number" text="We guide you through Meta's official sign-up. Use your clinic number or a new one.">
-              <div className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink-100">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#25d366] text-white"><Lock size={17} aria-hidden /></span>
-                <span className="flex-1"><span className="block text-[13px] font-semibold">WhatsApp Business</span><span className="block text-[12px] text-ink-500 tabular">+91 98765 43210</span></span>
-                <span className="rounded-full bg-pulse-100 px-2.5 py-1 text-[11px] font-semibold text-pulse-700">Connected</span>
-              </div>
-            </Step>
-            <Step n={2} title="Add doctors, fees and timings" text="Slots or tokens, morning and evening OPD, leaves and holidays. Set them once and the assistant follows them.">
-              <div className="rounded-2xl bg-white p-4 ring-1 ring-ink-100">
-                <p className="flex items-center gap-2 text-[13px] font-semibold"><Stethoscope size={15} className="text-pulse-600" aria-hidden />Dr. Ananya Mishra · ₹500</p>
-                <div className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold" aria-hidden>
-                  {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} className={`rounded-md py-1.5 ${i < 6 ? "bg-pulse-100 text-pulse-700" : "bg-paper text-ink-300"}`}>{d}</span>)}
-                </div>
-                <p className="mt-2 text-[12px] text-ink-500">10:00–1:30 · 5:00–8:30 · tokens</p>
-              </div>
-            </Step>
-            <Step n={3} title="Put up the QR standee" text="Patients scan, say hi, and book. Your reception watches the queue fill on the dashboard.">
-              <div className="flex items-center gap-4 rounded-2xl bg-ink-900 p-4 text-white">
-                <span className="grid h-16 w-16 place-items-center rounded-xl bg-white text-ink-900"><QrCode size={44} aria-hidden /></span>
-                <span><span className="block text-[13px] font-semibold">Scan to book on WhatsApp</span><span className="block text-[12px] text-ink-300">Sunrise Clinic · no app needed</span></span>
-              </div>
-            </Step>
-          </ol>
+      <section id="how" className="relative scroll-mt-24 overflow-hidden border-y border-ink-100 bg-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(12,42,49,0.06)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
+        <div className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-[40px] font-bold tracking-[-0.025em] sm:text-[54px]">Live in a day</h2>
+            <p className="mt-3 text-[17px] text-ink-700">From sign-up to your first WhatsApp booking. We do every step with you on a call.</p>
+          </div>
+          <div className="mt-14">
+            <LiveInADay />
+          </div>
         </div>
       </section>
 
@@ -246,27 +221,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- FAQ ---------- */}
-      <section id="faq" className="scroll-mt-24 border-t border-ink-100 bg-white">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
-          <div>
-            <h2 className="font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">Questions clinics ask</h2>
-            <p className="mt-4 text-[16px] text-ink-700">
-              Something else? <button onClick={openPia} className="font-semibold text-pulse-700 underline underline-offset-4 decoration-pulse-500/40 hover:decoration-pulse-600">Ask Pia</button>, our assistant, or{" "}
-              <a href={waLink("Hi CareChat team, I have a question.")} target="_blank" rel="noopener" className="font-semibold text-pulse-700 underline underline-offset-4 decoration-pulse-500/40 hover:decoration-pulse-600">message us on WhatsApp</a>.
-            </p>
-          </div>
-          <div className="divide-y divide-ink-100 border-y border-ink-100">
-            {FAQ.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold">
-                  {f.q}
-                  <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-100/70 text-[18px] transition group-open:rotate-45 group-open:bg-pulse-500 group-open:text-white">+</span>
-                </summary>
-                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-700">{f.a}</p>
-              </details>
-            ))}
-          </div>
+      {/* ---------- Contact + FAQ ---------- */}
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f5f9f8_0%,#e9f5f0_100%)]">
+        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
+          <ContactFaq />
         </div>
       </section>
 
@@ -311,16 +269,5 @@ export default function Home() {
 
       <Pia />
     </div>
-  );
-}
-
-function Step({ n, title, text, children }: { n: number; title: string; text: string; children: ReactNode }) {
-  return (
-    <li className="flex flex-col rounded-3xl bg-paper p-5 ring-1 ring-ink-100">
-      <div className="min-h-[120px]">{children}</div>
-      <span className="mt-6 grid h-10 w-10 place-items-center rounded-xl bg-amber-led/25 font-display text-[18px] font-extrabold text-[#8a5200] tabular">{n}</span>
-      <h3 className="mt-4 font-display text-[20px] font-bold">{title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{text}</p>
-    </li>
   );
 }

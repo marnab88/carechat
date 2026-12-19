@@ -127,11 +127,24 @@ body {
 .icon-shake { animation: icon-shake 0.9s ease-in-out infinite; }
 .icon-flip { animation: icon-flip 2s ease-in-out infinite; }
 
+/* Live in a day */
+@keyframes swap-a { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes swap-b { 0%, 45% { opacity: 0; transform: scale(0.9); } 50%, 95% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.swap-a { animation: swap-a 4s ease-in-out infinite; }
+.swap-b { animation: swap-b 4s ease-in-out infinite; }
+@keyframes chip-on { 0%, 8% { background: var(--color-paper); color: var(--color-ink-300); } 18%, 85% { background: var(--color-pulse-100); color: var(--color-pulse-700); } 100% { background: var(--color-paper); color: var(--color-ink-300); } }
+.chip-on { animation: chip-on 4.5s ease-in-out infinite both; background: var(--color-pulse-100); color: var(--color-pulse-700); }
+@keyframes qr-scan { 0%, 100% { top: 10%; } 50% { top: 86%; } }
+.qr-scan { animation: qr-scan 2.2s ease-in-out infinite; }
+@keyframes track-dot { 0% { left: calc(16.66% - 7px); } 100% { left: calc(83.33% - 7px); } }
+.track-dot { animation: track-dot 4s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate; }
+
 @keyframes progress-fill { from { width: 0%; } to { width: 100%; } }
 .progress-fill { animation: progress-fill linear both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee, .icon-pop, .icon-bob, .icon-ring, .icon-shake, .icon-flip, .progress-fill { animation: none !important; }
+  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee, .icon-pop, .icon-bob, .icon-ring, .icon-shake, .icon-flip, .progress-fill, .swap-a, .swap-b, .chip-on, .qr-scan, .track-dot { animation: none !important; }
+  .swap-a { opacity: 0; }
 }
 
 /* WhatsApp-style chat wallpaper, kept very faint */
