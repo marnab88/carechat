@@ -8,6 +8,8 @@ const isExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  // Public source maps: lets us turn the "where it broke" lines in the error box into real file and line numbers.
+  productionBrowserSourceMaps: true,
   ...(isExport ? { output: "export", images: { unoptimized: true } } : {}),
 };
 

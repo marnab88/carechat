@@ -15,7 +15,24 @@ function isStaleBuild(error: Error) {
  * - After a new deployment, old tabs ask for files that no longer exist: reload once, silently.
  * - Anything else: show what happened, with retry, home and "reset preview data" actions.
  */
-export function ErrorPanel({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+/** Short "where it broke" lines from the stack, so a screenshot is enough to find the bug. */
+function where(error: Error) {
+  return (error.stack ?? "")
+    .split("\n")
+    .filter((l) => /\.js|\.tsx?|at /.test(l))
+    .slice(0, 5)
+    .map((l) => l.trim().replace(/https?:\/\/[^/]+/g, "").replace(/\?dpl=[^:)]+/g, ""))
+    .join("\n");
+}
+
+function browserName() {
+  if (typeof navigator === "undefined") return "";
+  const ua = navigator.userAgent;
+  const m = ua.match(/(Edg|OPR|Firefox|Chrome|Version)\/(\d+)/);
+  return m ? `${m[1] === "Edg" ? "Edge" : m[1] === "Version" ? "Safari" : m[1]} ${m[2]}` : ua.slice(0, 60);
+}
+
+export function ErrorPanel({ error, reset, area = "page" }: { error: Error & { digest?: string }; reset: () => void; area?: string }) {
   const [reloading, setReloading] = useState(false);
 
   useEffect(() => {
@@ -52,6 +69,9 @@ export function ErrorPanel({ error, reset }: { error: Error & { digest?: string 
         <p className="mt-4 break-words rounded-xl bg-paper px-4 py-3 font-mono text-[12px] text-ink-700">
           {error.name}: {error.message || "Unknown error"}{error.digest ? ` (ref ${error.digest})` : ""}
         </p>
+        <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-paper px-4 py-3 font-mono text-[11px] leading-relaxed text-ink-500">
+{`${area} · ${browserName()}\n${where(error)}`}
+        </pre>
         <div className="mt-6 flex flex-wrap gap-2">
           <button onClick={() => window.location.reload()} className="h-11 rounded-xl bg-ink-900 px-4 text-[14px] font-semibold text-white hover:bg-ink-800">Reload page</button>
           <button onClick={reset} className="h-11 rounded-xl bg-ink-100/70 px-4 text-[14px] font-semibold text-ink-900 hover:bg-ink-100">Try again</button>

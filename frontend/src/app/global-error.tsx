@@ -7,7 +7,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   return (
     <html lang="en">
       <body>
-        <ErrorPanel error={error} reset={reset} />
+        <ErrorPanel error={error} reset={reset} area="global" />
       </body>
     </html>
   );
