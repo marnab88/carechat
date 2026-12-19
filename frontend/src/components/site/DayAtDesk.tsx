@@ -256,8 +256,8 @@ export function DayAtDesk() {
       <div key={`${i}-${cycle}`} className="mt-5 grid gap-4 lg:grid-cols-2" role="tabpanel" aria-live="polite">
         <section className="flex flex-col overflow-hidden rounded-3xl bg-[#eef0ef] ring-1 ring-ink-100">
           <header className="flex items-center justify-between gap-3 px-5 pt-5">
-            <span className="flex items-center gap-2 text-[13px] font-semibold text-ink-700"><span className="grid h-6 w-6 place-items-center rounded-full bg-coral-100 text-coral-600"><X size={13} strokeWidth={3} aria-hidden /></span>Without CareChat</span>
-            <span className="text-[12px] text-ink-500">{m.without.title}</span>
+            <span className="flex items-center gap-2.5 whitespace-nowrap font-display text-[22px] font-bold text-coral-600 sm:text-[26px]"><span className="grid h-9 w-9 place-items-center rounded-full bg-coral-100 text-coral-600"><X size={18} strokeWidth={3} aria-hidden /></span>Without CareChat</span>
+            <span className="hidden text-right text-[12px] text-ink-500 sm:block">{m.without.title}</span>
           </header>
           <div className="min-h-[300px] flex-1 px-5 py-4">{m.without.scene}</div>
           <In at={2800} className="m-3 mt-0 flex items-center justify-between rounded-2xl bg-white px-4 py-3 ring-1 ring-ink-100">
@@ -268,11 +268,11 @@ export function DayAtDesk() {
 
         <section className="flex flex-col overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#0f4c49_0%,#0c2a31_100%)] text-white ring-1 ring-ink-900">
           <header className="flex items-center justify-between gap-3 px-5 pt-5">
-            <span className="flex items-center gap-2 text-[13px] font-semibold">
+            <span className="flex items-center gap-2.5 whitespace-nowrap font-display text-[22px] font-bold text-pulse-500 sm:text-[26px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/carechat-mark.png" alt="" className="h-6 w-6 rounded-full bg-white p-0.5" />With CareChat
+              <img src="/brand/carechat-mark.png" alt="" className="h-9 w-9 rounded-full bg-white p-1" />With CareChat
             </span>
-            <span className="text-[12px] text-ink-300">{m.with.title}</span>
+            <span className="hidden text-right text-[12px] text-ink-300 sm:block">{m.with.title}</span>
           </header>
           <div className="chat-wall mx-4 mt-4 flex min-h-[284px] flex-1 flex-col justify-end gap-2 rounded-2xl p-3">{m.with.chat}</div>
           <In at={3200} className="m-3 flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/10">
