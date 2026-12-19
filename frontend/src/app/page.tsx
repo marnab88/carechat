@@ -8,9 +8,10 @@ import { DayAtDesk } from "@/components/site/DayAtDesk";
 import { FeatureFlow } from "@/components/site/FeatureFlow";
 import { HeroSimulator } from "@/components/site/HeroSimulator";
 import { LiveInADay } from "@/components/site/LiveInADay";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { PricingPlans } from "@/components/site/PricingPlans";
 import { openPia, Pia } from "@/components/site/Pia";
-import { SITE, waLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
 
 const GREETINGS: [string, string][] = [
   ["नमस्ते", "Hindi"], ["ନମସ୍କାର", "Odia"], ["নমস্কার", "Bengali"], ["வணக்கம்", "Tamil"], ["నమస్కారం", "Telugu"],
@@ -19,7 +20,7 @@ const GREETINGS: [string, string][] = [
 
 export default function Home() {
   return (
-    <div className="bg-paper text-ink-900">
+    <div className="bg-[#edf6f1] text-ink-900">
       {/* ---------- Top bar: its own white layer above the banner ---------- */}
       <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/95 shadow-[0_6px_24px_-18px_rgba(12,42,49,0.45)] backdrop-blur">
         <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-5 py-3.5 sm:px-8">
@@ -130,7 +131,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Features: automation explorer ---------- */}
-      <section id="features" className="relative scroll-mt-24 overflow-hidden border-y border-ink-100 bg-[linear-gradient(180deg,#e9f5f0_0%,#f5f9f8_100%)]">
+      <section id="features" className="relative scroll-mt-24 overflow-hidden border-y border-ink-100 bg-[linear-gradient(180deg,#dff0e7_0%,#edf6f1_100%)]">
         <div aria-hidden className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,181,71,0.12),transparent_62%)]" />
         <div className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
           <div className="grid gap-5 lg:grid-cols-[1fr_1.05fr] lg:items-end">
@@ -222,7 +223,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Contact + FAQ ---------- */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f5f9f8_0%,#e9f5f0_100%)]">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#edf6f1_0%,#dcefe5_100%)]">
         <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
           <ContactFaq />
         </div>
@@ -231,41 +232,20 @@ export default function Home() {
       {/* ---------- Closing ---------- */}
       <section className="relative overflow-hidden bg-[linear-gradient(115deg,#0f5a63_0%,#13886f_55%,#16c07a_100%)] text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/carechat-mark.png" alt="" aria-hidden className="pointer-events-none absolute -right-16 -top-10 h-[340px] w-[340px] opacity-[0.12] [filter:brightness(0)_invert(1)]" />
-        <div className="relative mx-auto flex max-w-[1240px] flex-col items-start gap-8 px-5 py-20 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <img src="/brand/carechat-mark.png" alt="" aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-[220px] w-[220px] opacity-[0.12] [filter:brightness(0)_invert(1)]" />
+        <div className="relative mx-auto flex max-w-[1240px] flex-col items-start gap-5 px-5 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="max-w-2xl font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[48px]">See your clinic running on WhatsApp in 5 minutes.</h2>
-            <p className="mt-4 text-[17px] text-white/85">Open the demo clinic, book as a patient, then call the next token as reception.</p>
+            <h2 className="font-display text-[26px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[30px]">See your clinic running on WhatsApp in 5 minutes.</h2>
+            <p className="mt-2 text-[15.5px] text-white/85">Open the demo clinic, book as a patient, then call the next token as reception.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/login/?demo=1" className="flex h-[52px] items-center rounded-xl bg-white px-6 text-[16px] font-semibold text-ink-900 hover:bg-paper">Open the demo clinic</Link>
-            <a href={waLink("Hi CareChat team, I'd like a demo for my clinic.")} target="_blank" rel="noopener" className="flex h-[52px] items-center rounded-xl bg-ink-900 px-6 text-[16px] font-semibold text-white hover:bg-ink-800">Message us on WhatsApp</a>
+            <Link href="/login/?demo=1" className="flex h-12 items-center rounded-xl bg-white px-5 text-[15px] font-semibold text-ink-900 hover:bg-paper">Open the demo clinic</Link>
+            <a href={waLink("Hi CareChat team, I'd like a demo for my clinic.")} target="_blank" rel="noopener" className="flex h-12 items-center rounded-xl bg-ink-900 px-5 text-[15px] font-semibold text-white hover:bg-ink-800">Message us on WhatsApp</a>
           </div>
         </div>
       </section>
 
-      <footer className="bg-ink-950 text-ink-300">
-        <div className="mx-auto grid max-w-[1240px] gap-8 px-5 py-12 text-[14px] sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <Logo tone="light" />
-            <p className="mt-4 max-w-sm leading-relaxed">WhatsApp front desk for clinics and hospitals in India. Built by <a href={SITE.companyUrl} className="text-white hover:underline">{SITE.company}</a>.</p>
-          </div>
-          <div>
-            <p className="font-semibold text-white">Contact</p>
-            <p className="mt-3"><a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a></p>
-            {SITE.phones.map((ph) => <p key={ph} className="mt-1 tabular"><a href={`tel:${ph.replace(/\s/g, "")}`} className="hover:text-white">{ph}</a></p>)}
-          </div>
-          <div>
-            <p className="font-semibold text-white">Product</p>
-            <p className="mt-3"><Link href="/login/?demo=1" className="hover:text-white">Live demo</Link></p>
-            <p className="mt-1"><Link href="/signup/" className="hover:text-white">Create an account</Link></p>
-            <p className="mt-1"><Link href="/login/" className="hover:text-white">Clinic sign-in</Link></p>
-            <p className="mt-1"><a href="#pricing" className="hover:text-white">Pricing</a></p>
-            <p className="mt-1"><Link href="/terms/" className="hover:text-white">Terms</Link> · <Link href="/privacy/" className="hover:text-white">Privacy</Link></p>
-          </div>
-        </div>
-        <p className="border-t border-ink-800 px-5 py-5 text-center text-[13px]">© {new Date().getFullYear()} {SITE.name} · {SITE.domain}</p>
-      </footer>
+      <SiteFooter />
 
       <Pia />
     </div>

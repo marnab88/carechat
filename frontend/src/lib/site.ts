@@ -9,6 +9,8 @@ export const SITE = {
   /** WhatsApp number (digits only, with country code) that receives demo requests and Pia handoffs. */
   whatsapp: "917978742766",
   company: "PicSoftware",
+  /** Social profiles — paste the page links here when they're live; empty ones show as "coming soon". */
+  social: { facebook: "", instagram: "", x: "" },
   companyUrl: "https://picsoftware.in",
 };
 
