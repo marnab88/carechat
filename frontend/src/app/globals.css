@@ -105,8 +105,18 @@ body {
 }
 .live-dot { animation: live-ping 1.8s ease-out infinite; }
 
+/* Home hero: one orchestrated entrance, nothing else moves on its own except the language ribbon */
+.hero-reveal { animation: bubble-in 480ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 42s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot { animation: none !important; }
+  .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee { animation: none !important; }
 }
 
 /* WhatsApp-style chat wallpaper, kept very faint */
