@@ -70,14 +70,10 @@ function Mark({ v }: { v: Cell }) {
 export default function Home() {
   return (
     <div className="bg-paper text-ink-900">
-      {/* ---------- Hero ---------- */}
-      <div className="relative overflow-hidden border-b border-ink-100 bg-[linear-gradient(180deg,#eef7f3_0%,#f5f9f8_60%,#ffffff_100%)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(12,42,49,0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000_30%,transparent_85%)]" />
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(22,192,122,0.18),transparent_62%)]" />
-        <div aria-hidden className="pointer-events-none absolute -left-40 top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,181,71,0.12),transparent_62%)]" />
-
-        <header className="relative mx-auto flex max-w-[1280px] items-center gap-6 px-5 py-5 sm:px-8">
-          <Link href="/" aria-label="CareChat home"><Logo /></Link>
+      {/* ---------- Top bar: its own white layer above the banner ---------- */}
+      <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/95 shadow-[0_6px_24px_-18px_rgba(12,42,49,0.45)] backdrop-blur">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-5 py-3.5 sm:px-8">
+          <Link href="/" aria-label="CareChat home"><Logo size="lg" /></Link>
           <nav className="ml-6 hidden gap-7 text-[14px] font-medium text-ink-700 md:flex" aria-label="Sections">
             <a href="#features" className="hover:text-ink-900">Features</a>
             <a href="#compare" className="hover:text-ink-900">Why CareChat</a>
@@ -85,11 +81,19 @@ export default function Home() {
             <a href="#faq" className="hover:text-ink-900">FAQ</a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <Link href="/login/" className="hidden h-10 items-center rounded-xl px-4 text-[14px] font-medium text-ink-700 hover:bg-white sm:flex">Sign in</Link>
+            <Link href="/login/" className="hidden h-10 items-center rounded-xl px-4 text-[14px] font-medium text-ink-700 hover:bg-paper sm:flex">Sign in</Link>
             <Link href="/signup/" className="hidden h-10 items-center rounded-xl bg-white px-4 text-[14px] font-semibold text-ink-900 ring-1 ring-ink-100 hover:ring-ink-300 lg:flex">Start free trial</Link>
-            <Link href="/login/?demo=1" className="flex h-10 items-center rounded-xl bg-ink-900 px-4 text-[14px] font-semibold text-white hover:bg-ink-800">Try the live demo</Link>
+            <Link href="/login/?demo=1" className="flex h-10 items-center whitespace-nowrap rounded-xl bg-ink-900 px-4 text-[14px] font-semibold text-white hover:bg-ink-800"><span className="sm:hidden">Live demo</span><span className="hidden sm:inline">Try the live demo</span></Link>
           </div>
-        </header>
+        </div>
+      </header>
+
+      {/* ---------- Hero ---------- */}
+      <div className="relative overflow-hidden border-b border-ink-100 bg-[linear-gradient(180deg,#eef7f3_0%,#f5f9f8_60%,#ffffff_100%)]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(12,42,49,0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000_30%,transparent_85%)]" />
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(22,192,122,0.18),transparent_62%)]" />
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,181,71,0.12),transparent_62%)]" />
+
 
         <section className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:pb-20 lg:pt-12">
           <div className="min-w-0">
@@ -142,19 +146,18 @@ export default function Home() {
       {/* ---------- Languages: a dark band, so it reads as its own layer under the light hero ---------- */}
       <section className="relative bg-ink-900 text-white" aria-label="Languages CareChat understands">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px]" />
-        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-5 px-5 py-9 sm:px-8 lg:flex-row lg:items-center lg:gap-10">
-          <div className="shrink-0 lg:w-[250px]">
-            <p className="text-[13px] font-semibold text-pulse-500">Patients write or speak in</p>
-            <p className="mt-1 font-display text-[26px] font-bold leading-tight">10+ Indian languages</p>
-            <p className="mt-1 text-[13px] text-ink-300">Text or voice note. CareChat replies in the same language.</p>
+        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-3 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:gap-8">
+          <div className="shrink-0 lg:w-[230px]">
+            <p className="text-[12px] font-semibold text-pulse-500">Patients write or speak in</p>
+            <p className="font-display text-[20px] font-bold leading-tight">10+ Indian languages</p>
           </div>
           <div className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
             <div className="flex w-max marquee">
               {[0, 1].map((copy) => (
                 <ul key={copy} className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={copy === 1}>
                   {GREETINGS.map(([word, lang], n) => (
-                    <li key={lang} className={`flex items-center gap-3 whitespace-nowrap rounded-2xl px-4 py-2.5 ring-1 ${n % 2 ? "rounded-bl-md bg-white/[0.06] ring-white/10" : "rounded-br-md bg-pulse-500/15 ring-pulse-500/30"}`}>
-                      <span className="text-[24px] font-semibold leading-none sm:text-[26px]">{word}</span>
+                    <li key={lang} className={`flex items-center gap-3 whitespace-nowrap rounded-2xl px-3.5 py-1.5 ring-1 ${n % 2 ? "rounded-bl-md bg-white/[0.06] ring-white/10" : "rounded-br-md bg-pulse-500/15 ring-pulse-500/30"}`}>
+                      <span className="text-[19px] font-semibold leading-tight sm:text-[21px]">{word}</span>
                       <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-ink-100">{lang}</span>
                     </li>
                   ))}
@@ -193,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Features ---------- */}
-      <section id="features" className="scroll-mt-6 border-y border-ink-100 bg-[#eef5f2]">
+      <section id="features" className="scroll-mt-24 border-y border-ink-100 bg-[#eef5f2]">
         <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
           <h2 className="max-w-3xl font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">
             Everything your front desk does on the phone, done on WhatsApp.
@@ -256,7 +259,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Comparison ---------- */}
-      <section id="compare" className="mx-auto max-w-[1240px] scroll-mt-6 px-5 py-20 sm:px-8 lg:py-24">
+      <section id="compare" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
         <h2 className="max-w-3xl font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">Built for an OPD, not for an online shop.</h2>
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-700">
           Most WhatsApp tools are made for selling. CareChat knows doctors, timings, tokens and waiting rooms from the first day.
@@ -291,7 +294,7 @@ export default function Home() {
       </section>
 
       {/* ---------- How it works ---------- */}
-      <section id="how" className="scroll-mt-6 border-y border-ink-100 bg-white">
+      <section id="how" className="scroll-mt-24 border-y border-ink-100 bg-white">
         <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-24">
           <h2 className="font-display text-[36px] font-bold tracking-[-0.025em] sm:text-[46px]">Live in a day</h2>
           <ol className="mt-12 grid gap-5 md:grid-cols-3">
@@ -322,7 +325,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Pricing ---------- */}
-      <section id="pricing" className="mx-auto max-w-[1240px] scroll-mt-6 px-5 py-20 sm:px-8 lg:py-24">
+      <section id="pricing" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
         <h2 className="font-display text-[36px] font-bold tracking-[-0.025em] sm:text-[46px]">Simple monthly plans</h2>
         <p className="mt-3 max-w-2xl text-[16px] text-ink-700">Prices are per month plus GST. WhatsApp message charges from Meta are passed on at cost. Pay yearly and get 2 months free.</p>
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -345,7 +348,7 @@ export default function Home() {
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <section id="faq" className="scroll-mt-6 border-t border-ink-100 bg-white">
+      <section id="faq" className="scroll-mt-24 border-t border-ink-100 bg-white">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
           <div>
             <h2 className="font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">Questions clinics ask</h2>
