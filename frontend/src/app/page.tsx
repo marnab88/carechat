@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, Check, Clock3, Lock, MapPin, QrCode, ShieldCheck, Smartphone, Stethoscope, X } from "lucide-react";
+import { ArrowRight, Check, Lock, MapPin, QrCode, ShieldCheck, Smartphone, Stethoscope, X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
+import { DayAtDesk } from "@/components/site/DayAtDesk";
 import { HeroSimulator } from "@/components/site/HeroSimulator";
 import {
   BookingMock, DelayMock, PaymentMock, QueueMock, ReminderMock, ReportMock, SafetyMock, VoiceMock,
@@ -14,14 +15,6 @@ import { SITE, waLink } from "@/lib/site";
 const GREETINGS: [string, string][] = [
   ["नमस्ते", "Hindi"], ["ନମସ୍କାର", "Odia"], ["নমস্কার", "Bengali"], ["வணக்கம்", "Tamil"], ["నమస్కారం", "Telugu"],
   ["नमस्कार", "Marathi"], ["ನಮಸ್ಕಾರ", "Kannada"], ["നമസ്കാരം", "Malayalam"], ["નમસ્તે", "Gujarati"], ["ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "Punjabi"], ["Hello", "English"],
-];
-
-const DAY = [
-  { time: "8:10 PM", before: "A patient calls after closing. Nobody picks up, so they book at the clinic down the road.", after: "They book on WhatsApp in under a minute and get token 7 for tomorrow." },
-  { time: "9:00 AM", before: "Reception phones twenty patients to confirm. Half don't answer.", after: "Reminders went out at 9. Confirm and Reschedule replies are already in." },
-  { time: "11:30 AM", before: "The waiting room is full and everyone asks the desk how long it will be.", after: "Patients wait at home and leave when they're 3 away from their turn." },
-  { time: "12:15 PM", before: "The doctor is held up in surgery. The desk faces the anger.", after: "One tap tells all 18 waiting patients the new time." },
-  { time: "5:00 PM", before: "“Please resend my report” calls all evening.", after: "Reports reach the patient's WhatsApp the moment they're ready." },
 ];
 
 const TILES: { title: string; text: string; mock: ReactNode; span: string }[] = [
@@ -174,24 +167,8 @@ export default function Home() {
           <h2 className="font-display text-[36px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[46px]">One day at your front desk.</h2>
           <p className="max-w-xl text-[17px] leading-relaxed text-ink-700 lg:justify-self-end">Same clinic, same patients. The only difference is who answers WhatsApp.</p>
         </div>
-        <div className="mt-12 overflow-hidden rounded-3xl bg-white ring-1 ring-ink-100">
-          <div className="hidden grid-cols-[124px_1fr_1fr] border-b border-ink-100 text-[13px] font-semibold md:grid">
-            <span className="px-6 py-4 text-ink-500">Time</span>
-            <span className="px-6 py-4 text-ink-500">Without CareChat</span>
-            <span className="flex items-center gap-2 bg-pulse-100/60 px-6 py-4 text-pulse-700">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/carechat-mark.png" alt="" className="h-5 w-5" /> With CareChat
-            </span>
-          </div>
-          <ol>
-            {DAY.map((d) => (
-              <li key={d.time} className="grid border-b border-ink-100 last:border-0 md:grid-cols-[124px_1fr_1fr]">
-                <span className="flex items-center gap-2 whitespace-nowrap px-6 pt-5 font-display text-[15px] font-bold tabular text-ink-900 md:py-6"><Clock3 size={15} className="text-ink-300 md:hidden" aria-hidden />{d.time}</span>
-                <p className="px-6 py-3 text-[15px] leading-relaxed text-ink-500 md:py-6"><span className="mr-2 font-semibold text-coral-600 md:hidden">Without:</span>{d.before}</p>
-                <p className="bg-pulse-100/40 px-6 py-4 text-[15px] font-medium leading-relaxed text-ink-900 md:bg-pulse-100/60 md:py-6"><span className="mr-2 font-semibold text-pulse-700 md:hidden">With CareChat:</span>{d.after}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="mt-10">
+          <DayAtDesk />
         </div>
       </section>
 

@@ -115,6 +115,9 @@ body {
 .marquee { animation: marquee 42s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
 
+@keyframes progress-fill { from { width: 0%; } to { width: 100%; } }
+.progress-fill { animation: progress-fill linear both; }
+
 @media (prefers-reduced-motion: reduce) {
   .animate-flip-in, .animate-bubble, .typing-dot, .live-dot, .hero-reveal, .marquee { animation: none !important; }
 }
