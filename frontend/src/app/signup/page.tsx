@@ -1,8 +1,6 @@
 "use client";
 
-import {
-  ArrowRight, Baby, BedDouble, Building2, Check, CheckCheck, Eye, EyeOff, Hospital, Loader2, MapPin, Microscope, QrCode, ShieldCheck, Smile, Sparkles, Stethoscope, Users,
-} from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -12,33 +10,47 @@ import { ApiError, register } from "@/lib/api";
 import { passwordProblem } from "@/lib/local";
 
 const TYPES = [
-  ["clinic", "Single doctor", Stethoscope], ["polyclinic", "Polyclinic", Users], ["dental", "Dental", Smile],
-  ["paediatric", "Child care", Baby], ["nursing_home", "Nursing home", BedDouble], ["hospital", "Hospital", Hospital], ["diagnostic", "Diagnostics", Microscope],
+  ["clinic", "Single-doctor clinic"], ["polyclinic", "Polyclinic"], ["dental", "Dental"],
+  ["paediatric", "Child care"], ["nursing_home", "Nursing home"], ["hospital", "Hospital"], ["diagnostic", "Diagnostic centre"],
 ] as const;
 
-const field =
-  "h-12 w-full rounded-xl bg-white/[0.05] px-4 text-[15px] text-white outline-none ring-1 ring-white/10 transition placeholder:text-ink-300/50 hover:ring-white/20 focus:bg-white/[0.08] focus:shadow-[0_0_0_6px_rgba(31,181,143,0.14)] focus:ring-2 focus:ring-pulse-500 aria-[invalid=true]:ring-coral-600";
+const input =
+  "h-12 w-full rounded-lg border border-[#cfdcd8] bg-white px-3.5 text-[15px] text-ink-900 outline-none transition placeholder:text-[#9db2ae] hover:border-[#b6c9c4] focus:border-ink-900 focus:ring-[3px] focus:ring-pulse-100 aria-[invalid=true]:border-coral-600";
 
-function Field({ label, error, children, hint, htmlFor }: { label: string; error?: string; children: React.ReactNode; hint?: React.ReactNode; htmlFor?: string }) {
-  const body = (
-    <>
-      {htmlFor ? <label htmlFor={htmlFor} className="text-[13px] font-medium text-ink-100/85">{label}</label> : <span className="text-[13px] font-medium text-ink-100/85">{label}</span>}
+function Field({ label, error, children, htmlFor, note }: { label: string; error?: string; children: React.ReactNode; htmlFor: string; note?: React.ReactNode }) {
+  return (
+    <div className="grid gap-1.5">
+      <label htmlFor={htmlFor} className="text-[14px] font-semibold text-ink-900">{label}</label>
       {children}
-      {error ? <span className="text-[12.5px] font-medium text-[#ff8a75]">{error}</span> : hint}
-    </>
+      {error ? <p className="text-[13px] text-coral-600">{error}</p> : note}
+    </div>
   );
-  // With htmlFor the label points at one input only (the password field has a show/hide button beside it).
-  return htmlFor ? <div className="grid gap-1.5">{body}</div> : <label className="grid gap-1.5">{body}</label>;
 }
 
-function Strength({ pw }: { pw: string }) {
-  const score = [pw.length >= 8, /[A-Za-z]/.test(pw) && /\d/.test(pw), pw.length >= 12 || /[^A-Za-z0-9]/.test(pw)].filter(Boolean).length;
-  const tone = score === 3 ? "bg-pulse-500 shadow-[0_0_10px_rgba(31,181,143,0.9)]" : score === 2 ? "bg-pulse-500/80" : "bg-amber-led shadow-[0_0_10px_rgba(255,181,71,0.8)]";
+/* A fixed QR-like pattern so the standee looks printed, not iconified. Decorative only. */
+function QrArt() {
+  const n = 21;
+  const cells: boolean[] = [];
+  let seed = 7;
+  for (let i = 0; i < n * n; i++) { seed = (seed * 1103515245 + 12345) % 2147483648; cells.push(seed % 3 === 0); }
+  const finder = (x: number, y: number) => {
+    for (const [ox, oy] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
+      if (x >= ox && x < ox + 7 && y >= oy && y < oy + 7) {
+        const dx = x - ox, dy = y - oy;
+        return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) ? 1 : 0;
+      }
+    }
+    return -1;
+  };
   return (
-    <span className="flex items-center gap-2.5 text-[12px] text-ink-300" aria-live="polite">
-      <span className="flex gap-1">{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1 w-7 rounded-full transition-all duration-300 ${i < score + (score === 3 ? 1 : 0) ? tone : "bg-white/10"}`} />)}</span>
-      {pw ? ["Too short", "Weak", "Good", "Strong"][score] : "At least 8 characters with a number"}
-    </span>
+    <svg viewBox={`0 0 ${n} ${n}`} className="h-full w-full" shapeRendering="crispEdges" aria-hidden>
+      {Array.from({ length: n * n }).map((_, i) => {
+        const x = i % n, y = Math.floor(i / n);
+        const fz = finder(x, y);
+        const on = fz === -1 ? cells[i] : fz === 1;
+        return on ? <rect key={i} x={x} y={y} width="1" height="1" fill="#0c2a31" /> : null;
+      })}
+    </svg>
   );
 }
 
@@ -50,17 +62,10 @@ export default function SignupPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const drop = (...keys: string[]) => setErrors((e) => Object.fromEntries(Object.entries(e).filter(([key]) => !keys.includes(key))));
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setF({ ...f, [k]: e.target.value });
     if (errors[k] || errors.form) drop(k, "form");
   };
-
-  const steps = [
-    f.name.trim().length >= 2, f.phone.replace(/\D/g, "").length >= 10, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()),
-    !passwordProblem(f.password), f.clinic.trim().length >= 2, f.city.trim().length >= 2, agree,
-  ];
-  const done = steps.filter(Boolean).length;
-  const pct = Math.round((done / steps.length) * 100);
 
   function validate() {
     const e: Record<string, string> = {};
@@ -91,190 +96,132 @@ export default function SignupPage() {
     }
   }
 
-  const clinic = f.clinic.trim() || "Your clinic";
-  const typeLabel = TYPES.find(([v]) => v === f.type)?.[1] ?? "";
-  const initials = clinic.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const clinic = f.clinic.trim();
+  const city = f.city.trim();
 
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-ink-950 text-white">
-      {/* Aurora + grid */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="aurora-a absolute -left-40 -top-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(22,192,122,0.35),transparent_62%)] blur-2xl" />
-        <div className="aurora-b absolute -bottom-56 right-[-10%] h-[680px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(15,90,99,0.7),transparent_62%)] blur-2xl" />
-        <div className="aurora-c absolute left-[35%] top-[30%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,181,71,0.13),transparent_62%)] blur-2xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
-      </div>
-
-      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
-        <header className="flex items-center justify-between py-6">
-          <Link href="/" aria-label="CareChat home"><Logo tone="light" size="lg" /></Link>
-          <p className="text-[14px] text-ink-300">
-            <span className="hidden sm:inline">Already have an account? </span>
-            <Link href="/login/" className="ml-1 inline-flex h-10 items-center rounded-xl bg-white/[0.06] px-4 font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/[0.12]">Sign in</Link>
-          </p>
-        </header>
-
-        <div className="grid items-start gap-10 pb-16 pt-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pt-10">
-          {/* Left: pitch + live workspace preview */}
-          <section>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-[12.5px] font-semibold text-pulse-500 ring-1 ring-pulse-500/30">
-              <Sparkles size={14} className="icon-pop" aria-hidden />14-day free trial · no card needed
-            </p>
-            <h1 className="mt-5 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[54px]">
-              Build your clinic&apos;s <span className="bg-[linear-gradient(100deg,#1fb58f,#16c07a_40%,#ffb547)] bg-clip-text text-transparent">AI front desk</span>.
-            </h1>
-            <p className="mt-4 max-w-md text-[16.5px] leading-relaxed text-ink-100/75">Watch your workspace come together as you type. Two minutes now, and patients can book on WhatsApp after set-up.</p>
-
-            {/* Hologram card */}
-            <div className="relative mt-9 hidden lg:block" aria-hidden>
-              <div className="absolute -inset-px rounded-[28px] bg-[linear-gradient(140deg,rgba(31,181,143,0.7),rgba(255,255,255,0.08)_40%,rgba(255,181,71,0.5))]" />
-              <div className="relative overflow-hidden rounded-[27px] bg-ink-900/90 p-5 backdrop-blur">
-                <div className="holo-sweep pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)]" />
-                <div className="flex items-center gap-4">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[linear-gradient(140deg,#16c07a,#0f5a63)] font-display text-[20px] font-bold shadow-[0_0_30px_-4px_rgba(31,181,143,0.8)]">{initials}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-display text-[22px] font-bold leading-tight">{clinic}</span>
-                    <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-ink-300"><Building2 size={13} />{typeLabel}{f.city.trim() && <><span className="mx-1 text-white/20">|</span><MapPin size={13} />{f.city.trim()}</>}</span>
-                  </span>
-                  {/* Progress ring */}
-                  <span className="relative grid h-16 w-16 place-items-center">
-                    <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
-                      <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" />
-                      <circle cx="18" cy="18" r="15.5" fill="none" stroke="url(#ring)" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${(pct / 100) * 97.4} 97.4`} className="transition-all duration-500" />
-                      <defs><linearGradient id="ring" x1="0" x2="1"><stop offset="0" stopColor="#1fb58f" /><stop offset="1" stopColor="#ffb547" /></linearGradient></defs>
-                    </svg>
-                    <span className="font-display text-[14px] font-bold tabular">{pct}%</span>
-                  </span>
-                </div>
-
-                <div className="mt-5 grid grid-cols-[1fr_auto] gap-4">
-                  <div className="chat-wall flex flex-col gap-2 rounded-2xl p-3 text-ink-900">
-                    <span className="self-end rounded-2xl rounded-tr-md bg-[#d9f7e3] px-3 py-1.5 text-[12.5px]">Hi 👋</span>
-                    <span className="max-w-[92%] rounded-2xl rounded-tl-md bg-white px-3 py-2 text-[12.5px] leading-snug">
-                      Namaste 🙏 Welcome to <b>{clinic}</b>. How can I help you today?
-                      <span className="mt-2 grid grid-cols-2 gap-1.5">
-                        <span className="rounded-lg bg-pulse-600 py-1 text-center text-[11px] font-semibold text-white">Book appointment</span>
-                        <span className="rounded-lg py-1 text-center text-[11px] font-semibold text-pulse-700 ring-1 ring-pulse-500/30">Timings</span>
-                      </span>
-                      <span className="mt-1 flex justify-end text-[9.5px] text-ink-500"><CheckCheck size={11} className="text-[#3b9be0]" /></span>
-                    </span>
-                  </div>
-                  <div className="flex w-[118px] flex-col items-center justify-center gap-2 rounded-2xl bg-white/[0.05] p-3 ring-1 ring-white/10">
-                    <span className="relative grid h-16 w-16 place-items-center overflow-hidden rounded-xl bg-white text-ink-900">
-                      <QrCode size={46} />
-                      <span className="qr-scan absolute inset-x-1 h-0.5 rounded-full bg-pulse-500 shadow-[0_0_10px_2px_rgba(31,181,143,0.8)]" />
-                    </span>
-                    <span className="text-center text-[11px] leading-tight text-ink-300">QR standee for your desk</span>
-                  </div>
-                </div>
-
-                <ul className="mt-5 grid grid-cols-3 gap-2 text-[12px]">
-                  {[["Account", steps.slice(0, 4).every(Boolean)], ["Clinic", steps[4] && steps[5]], ["Terms", agree]].map(([l, ok]) => (
-                    <li key={l as string} className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 ring-1 transition ${ok ? "bg-pulse-500/15 text-pulse-500 ring-pulse-500/40" : "bg-white/[0.03] text-ink-300 ring-white/10"}`}>
-                      {ok ? <Check size={13} strokeWidth={3} /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}{l as string}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <ul className="mt-8 grid gap-3 text-[14px] text-ink-100/80 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {[["No card needed", Sparkles], ["WhatsApp set up with our team", CheckCheck], ["Patient data stored in India", ShieldCheck]].map(([t, I]) => {
-                const Icon = I as typeof Sparkles;
-                return <li key={t as string} className="flex items-center gap-2"><Icon size={16} className="shrink-0 text-pulse-500" aria-hidden />{t as string}</li>;
-              })}
-            </ul>
-          </section>
-
-          {/* Right: glass form */}
-          <section className="relative">
-            <div aria-hidden className="absolute -inset-px rounded-[30px] bg-[linear-gradient(160deg,rgba(255,255,255,0.22),rgba(255,255,255,0.04)_45%,rgba(31,181,143,0.45))]" />
-            <div className="relative rounded-[29px] bg-ink-900/70 p-6 shadow-[0_60px_120px_-50px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-8">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="font-display text-[26px] font-bold tracking-[-0.01em]">Create your clinic account</h2>
-                <span className="hidden shrink-0 rounded-full bg-white/[0.06] px-3 py-1 text-[12px] font-semibold tabular text-ink-100 ring-1 ring-white/10 sm:inline">{done}/7</span>
-              </div>
-              <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10" aria-hidden>
-                <div className="h-full rounded-full bg-[linear-gradient(90deg,#1fb58f,#16c07a,#ffb547)] shadow-[0_0_12px_rgba(31,181,143,0.8)] transition-all duration-500" style={{ width: `${pct}%` }} />
-              </div>
-
-              <form onSubmit={submit} noValidate className="mt-7 grid gap-5">
-                <fieldset className="grid gap-4">
-                  <legend className="mb-3 flex items-center gap-2 text-[14px] font-semibold text-pulse-500"><span className="h-px w-5 bg-pulse-500" />About you</legend>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Your name" error={errors.name}>
-                      <input className={field} autoComplete="name" placeholder="Dr. Priya Sahoo" value={f.name} onChange={set("name")} aria-invalid={!!errors.name || undefined} />
-                    </Field>
-                    <Field label="Mobile number" error={errors.phone}>
-                      <span className="relative block">
-                        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[15px] text-ink-300">+91</span>
-                        <input className={`${field} pl-12`} type="tel" inputMode="tel" autoComplete="tel-national" placeholder="98765 43210" value={f.phone} onChange={set("phone")} aria-invalid={!!errors.phone || undefined} />
-                      </span>
-                    </Field>
-                  </div>
-                  <Field label="Work email" error={errors.email}>
-                    <input className={field} type="email" autoComplete="email" placeholder="you@yourclinic.in" value={f.email} onChange={set("email")} aria-invalid={!!errors.email || undefined} />
-                  </Field>
-                  <Field label="Password" htmlFor="su-password" error={errors.password} hint={<Strength pw={f.password} />}>
-                    <span className="relative block">
-                      <input id="su-password" className={`${field} pr-12`} type={show ? "text" : "password"} autoComplete="new-password" value={f.password}
-                        onChange={(e) => { setF({ ...f, password: e.target.value }); if (errors.password) drop("password"); }} aria-invalid={!!errors.password || undefined} />
-                      <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"}
-                        className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-ink-300 hover:bg-white/10 hover:text-white">
-                        {show ? <EyeOff size={18} /> : <Eye size={18} />}
-                      </button>
-                    </span>
-                  </Field>
-                </fieldset>
-
-                <fieldset className="grid gap-4">
-                  <legend className="mb-3 flex items-center gap-2 text-[14px] font-semibold text-pulse-500"><span className="h-px w-5 bg-pulse-500" />Your clinic</legend>
-                  <div className="grid gap-4 sm:grid-cols-[1.4fr_1fr]">
-                    <Field label="Clinic or hospital name" error={errors.clinic}>
-                      <input className={field} autoComplete="organization" placeholder="Sunrise Clinic" value={f.clinic} onChange={set("clinic")} aria-invalid={!!errors.clinic || undefined} />
-                    </Field>
-                    <Field label="City" error={errors.city}>
-                      <input className={field} autoComplete="address-level2" placeholder="Bhubaneswar" value={f.city} onChange={set("city")} aria-invalid={!!errors.city || undefined} />
-                    </Field>
-                  </div>
-                  <div>
-                    <span className="text-[13px] font-medium text-ink-100/85" id="type-label">Type</span>
-                    <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-labelledby="type-label">
-                      {TYPES.map(([v, l, I]) => {
-                        const on = f.type === v;
-                        return (
-                          <button key={v} type="button" role="radio" aria-checked={on} onClick={() => setF({ ...f, type: v })}
-                            className={`flex h-10 items-center gap-2 rounded-xl px-3.5 text-[13.5px] font-medium ring-1 transition ${on ? "bg-pulse-500/15 text-white ring-pulse-500 shadow-[0_0_18px_-4px_rgba(31,181,143,0.8)]" : "bg-white/[0.04] text-ink-100/80 ring-white/10 hover:bg-white/[0.08] hover:text-white"}`}>
-                            <I size={15} className={on ? "text-pulse-500" : "text-ink-300"} aria-hidden />{l}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </fieldset>
-
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-white/[0.03] p-3.5 text-[14px] text-ink-100/85 ring-1 ring-white/10">
-                  <input type="checkbox" className="peer sr-only" checked={agree} onChange={(e) => { setAgree(e.target.checked); if (errors.agree) drop("agree"); }} />
-                  <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md ring-1 transition peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-pulse-500 ${agree ? "bg-pulse-500 text-ink-950 ring-pulse-500" : "bg-white/5 ring-white/25"}`}>
-                    {agree && <Check size={14} strokeWidth={3.2} />}
-                  </span>
-                  <span>I agree to the <Link href="/terms/" className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms of service</Link> and <Link href="/privacy/" className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy policy</Link>.</span>
-                </label>
-                {errors.agree && <p className="-mt-3 text-[12.5px] font-medium text-[#ff8a75]">{errors.agree}</p>}
-                {errors.form && <p role="alert" className="rounded-xl bg-coral-600/15 px-4 py-3 text-[14px] text-[#ff8a75] ring-1 ring-coral-600/40">{errors.form}</p>}
-
-                <button type="submit" disabled={busy}
-                  className="btn-shine group relative flex h-[54px] items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[linear-gradient(100deg,#16c07a,#1fb58f_45%,#13886f)] text-[16px] font-semibold text-ink-950 shadow-[0_18px_40px_-14px_rgba(31,181,143,0.9)] transition hover:brightness-110 disabled:opacity-70">
-                  {busy ? <Loader2 size={18} className="animate-spin" /> : null}
-                  {busy ? "Creating your workspace…" : "Create my clinic"}
-                  {!busy && <ArrowRight size={18} className="transition group-hover:translate-x-1" aria-hidden />}
-                </button>
-                <p className="text-center text-[13px] text-ink-300">Prefer to talk first? <Link href="/#contact" className="font-semibold text-white hover:underline">Contact our team</Link></p>
-              </form>
-            </div>
-          </section>
+    <main className="min-h-dvh bg-white lg:grid lg:grid-cols-[1fr_1fr]">
+      {/* Left: the thing you'll actually put on your reception desk */}
+      <section className="relative overflow-hidden bg-[#e4efe9] px-6 pb-10 pt-6 sm:px-10 lg:px-14">
+        <div className="flex items-center justify-between">
+          <Link href="/" aria-label="CareChat home"><Logo size="lg" /></Link>
+          <Link href="/" className="text-[14px] font-medium text-ink-700 underline-offset-4 hover:underline">Back to website</Link>
         </div>
-      </div>
+
+        <div className="mt-10 max-w-[460px] lg:mt-14">
+          <h1 className="font-display text-[36px] font-bold leading-[1.04] tracking-[-0.03em] text-ink-900 sm:text-[46px]">
+            Your clinic on WhatsApp by tomorrow.
+          </h1>
+          <p className="mt-4 text-[17px] leading-relaxed text-ink-700">
+            Fill this in once. We set up your WhatsApp number with you, and you put a standee like this one at reception.
+          </p>
+        </div>
+
+        {/* Standee */}
+        <div className="relative mx-auto mt-10 hidden w-[290px] lg:block" aria-label="Preview of your clinic's QR standee">
+          <div className="relative z-10 origin-bottom -rotate-[2.5deg] rounded-[6px] bg-white px-7 pb-6 pt-6 shadow-[0_1px_0_rgba(12,42,49,0.08),0_30px_50px_-24px_rgba(12,42,49,0.45),8px_8px_0_-1px_rgba(12,42,49,0.06)]">
+            <div className="flex items-center gap-3 border-b border-dashed border-[#cfdcd8] pb-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink-900 font-display text-[16px] font-bold text-white">
+                {(clinic || "Your Clinic").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
+              </span>
+              <span className="min-w-0">
+                <span className={`block truncate font-display text-[19px] font-bold leading-tight ${clinic ? "text-ink-900" : "text-[#9db2ae]"}`}>{clinic || "Your clinic name"}</span>
+                <span className={`block truncate text-[13px] ${city ? "text-ink-700" : "text-[#9db2ae]"}`}>{city || "City"}</span>
+              </span>
+            </div>
+            <p className="mt-5 font-display text-[21px] font-bold leading-[1.1] text-ink-900">Book your appointment on WhatsApp</p>
+            <p className="mt-1.5 text-[13px] text-ink-700">Tokens, timings and reports. No app needed.</p>
+            <div className="mx-auto mt-5 aspect-square w-[160px] rounded-md bg-white p-1.5 ring-1 ring-[#cfdcd8]">
+              <QrArt />
+            </div>
+            <p className="mt-4 flex items-center justify-center gap-2 text-[13px] font-semibold text-[#128c7e]">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z" /></svg>
+              Scan with your phone camera
+            </p>
+          </div>
+          {/* acrylic stand */}
+          <div className="relative -mt-3 h-9 bg-[linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.35))] shadow-[0_14px_24px_-14px_rgba(12,42,49,0.5)]" style={{ clipPath: "polygon(6% 0, 94% 0, 100% 100%, 0 100%)" }} />
+          <div className="mx-auto h-3 w-[86%] rounded-full bg-ink-900/10 blur-md" />
+        </div>
+
+        <ol className="mt-10 grid max-w-[460px] gap-3 text-[15px] text-ink-700">
+          {["Create your account (this page)", "Add your doctors and OPD timings", "We connect WhatsApp with you on a call"].map((t, i) => (
+            <li key={t} className="flex items-start gap-3">
+              <span className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full border border-ink-900/25 text-[12px] font-bold text-ink-900">{i + 1}</span>
+              {t}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Right: the form */}
+      <section className="flex justify-center px-6 py-12 sm:px-10 lg:items-center lg:py-16">
+        <div className="w-full max-w-[440px]">
+          <h2 className="font-display text-[30px] font-bold tracking-[-0.02em] text-ink-900">Create your account</h2>
+          <p className="mt-1.5 text-[15px] text-ink-700">
+            14 days free, no card. Already registered? <Link href="/login/" className="font-semibold text-ink-900 underline decoration-pulse-500 decoration-2 underline-offset-4">Sign in</Link>
+          </p>
+
+          <form onSubmit={submit} noValidate className="mt-8 grid gap-5">
+            <Field label="Your name" htmlFor="su-name" error={errors.name}>
+              <input id="su-name" className={input} autoComplete="name" placeholder="Dr. Priya Sahoo" value={f.name} onChange={set("name")} aria-invalid={!!errors.name || undefined} />
+            </Field>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="Mobile number" htmlFor="su-phone" error={errors.phone}>
+                <input id="su-phone" className={input} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={f.phone} onChange={set("phone")} aria-invalid={!!errors.phone || undefined} />
+              </Field>
+              <Field label="Work email" htmlFor="su-email" error={errors.email}>
+                <input id="su-email" className={input} type="email" autoComplete="email" placeholder="you@clinic.in" value={f.email} onChange={set("email")} aria-invalid={!!errors.email || undefined} />
+              </Field>
+            </div>
+            <Field label="Password" htmlFor="su-password" error={errors.password} note={<p className="text-[13px] text-ink-500">At least 8 characters, with a number.</p>}>
+              <div className="relative">
+                <input id="su-password" className={`${input} pr-12`} type={show ? "text" : "password"} autoComplete="new-password" value={f.password}
+                  onChange={(e) => { setF({ ...f, password: e.target.value }); if (errors.password) drop("password"); }} aria-invalid={!!errors.password || undefined} />
+                <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"}
+                  className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-md text-ink-500 hover:bg-paper hover:text-ink-900">
+                  {show ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+            </Field>
+
+            <hr className="my-1 border-[#e3ebe8]" />
+
+            <Field label="Clinic or hospital name" htmlFor="su-clinic" error={errors.clinic}>
+              <input id="su-clinic" className={input} autoComplete="organization" placeholder="Sunrise Clinic" value={f.clinic} onChange={set("clinic")} aria-invalid={!!errors.clinic || undefined} />
+            </Field>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="City" htmlFor="su-city" error={errors.city}>
+                <input id="su-city" className={input} autoComplete="address-level2" placeholder="Bhubaneswar" value={f.city} onChange={set("city")} aria-invalid={!!errors.city || undefined} />
+              </Field>
+              <Field label="Type" htmlFor="su-type">
+                <div className="relative">
+                  <select id="su-type" className={`${input} appearance-none pr-10`} value={f.type} onChange={set("type")}>
+                    {TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                  <svg className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-900" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+                </div>
+              </Field>
+            </div>
+
+            <label className="mt-1 flex items-start gap-3 text-[14px] text-ink-700">
+              <input type="checkbox" className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#0c2a31]" checked={agree} onChange={(e) => { setAgree(e.target.checked); if (errors.agree) drop("agree"); }} />
+              <span>I agree to the <Link href="/terms/" className="font-medium text-ink-900 underline underline-offset-2">Terms</Link> and <Link href="/privacy/" className="font-medium text-ink-900 underline underline-offset-2">Privacy policy</Link>.</span>
+            </label>
+            {errors.agree && <p className="-mt-3 text-[13px] text-coral-600">{errors.agree}</p>}
+            {errors.form && <p role="alert" className="rounded-lg border border-coral-600/30 bg-coral-100 px-4 py-3 text-[14px] text-coral-600">{errors.form}</p>}
+
+            <button type="submit" disabled={busy}
+              className="mt-1 flex h-12 items-center justify-center gap-2 rounded-lg bg-ink-900 text-[15px] font-semibold text-white transition hover:bg-ink-800 active:translate-y-px disabled:opacity-70">
+              {busy && <Loader2 size={18} className="animate-spin" />}{busy ? "Creating your account…" : "Create account"}
+            </button>
+          </form>
+
+          <p className="mt-8 border-t border-[#e3ebe8] pt-6 text-[14px] text-ink-700">
+            Rather talk to someone first? Call <a href="tel:+917978742766" className="font-semibold text-ink-900 tabular hover:underline">+91 79787 42766</a> or <Link href="/#contact" className="font-semibold text-ink-900 underline underline-offset-2">send us a message</Link>.
+          </p>
+        </div>
+      </section>
       <Pia />
     </main>
   );
