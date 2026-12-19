@@ -139,19 +139,29 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ---------- Languages ---------- */}
-      <section className="overflow-hidden border-b border-ink-100 bg-white py-7" aria-label="Languages CareChat understands">
-        <div className="flex w-max marquee">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="flex shrink-0 items-baseline gap-12 pr-12" aria-hidden={copy === 1}>
-              {GREETINGS.map(([word, lang]) => (
-                <li key={lang} className="flex items-baseline gap-2.5 whitespace-nowrap">
-                  <span className="text-[30px] font-semibold text-ink-900 sm:text-[34px]">{word}</span>
-                  <span className="text-[12px] font-medium text-ink-500">{lang}</span>
-                </li>
+      {/* ---------- Languages: a dark band, so it reads as its own layer under the light hero ---------- */}
+      <section className="relative bg-ink-900 text-white" aria-label="Languages CareChat understands">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px]" />
+        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-5 px-5 py-9 sm:px-8 lg:flex-row lg:items-center lg:gap-10">
+          <div className="shrink-0 lg:w-[250px]">
+            <p className="text-[13px] font-semibold text-pulse-500">Patients write or speak in</p>
+            <p className="mt-1 font-display text-[26px] font-bold leading-tight">10+ Indian languages</p>
+            <p className="mt-1 text-[13px] text-ink-300">Text or voice note. CareChat replies in the same language.</p>
+          </div>
+          <div className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+            <div className="flex w-max marquee">
+              {[0, 1].map((copy) => (
+                <ul key={copy} className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={copy === 1}>
+                  {GREETINGS.map(([word, lang], n) => (
+                    <li key={lang} className={`flex items-center gap-3 whitespace-nowrap rounded-2xl px-4 py-2.5 ring-1 ${n % 2 ? "rounded-bl-md bg-white/[0.06] ring-white/10" : "rounded-br-md bg-pulse-500/15 ring-pulse-500/30"}`}>
+                      <span className="text-[24px] font-semibold leading-none sm:text-[26px]">{word}</span>
+                      <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-ink-100">{lang}</span>
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
-          ))}
+            </div>
+          </div>
         </div>
       </section>
 
